@@ -9,7 +9,7 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - "Medieval Wall Torch" by Kigha, via Sketchfab (https://sketchfab.com/3d-models/77db436da2844cbfb4dde0bb9b396835)
 - "Snake attack Animations (Multiple)" by Imagigoo, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/snake-attack-animations-multiple-83c4290cd4b648fd942d4bbc2280a3f6 (scaled up, one of its two snakes used)
 - "Pine trees pack (lowpoly, game ready, LODs)" by LOLIPOP (lolipop_1707), CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2 (rescaled, smaller textures)
-- "Damascus Longsword (game ready asset)" by apariciosilva3D, CC Attribution, via Sketchfab: https://sketchfab.com/3d-models/32bbfe5bbad74d8f9640a60251ec31e9 (Jakey's sword: resized, smaller textures)
+- "Damascus Longsword (game ready asset)" by apariciosilva3D, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/32bbfe5bbad74d8f9640a60251ec31e9 (Jakey's sword: resized, smaller textures)
 - "Pine Tree [Game-ready]" by Wenedi, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/pine-tree-game-ready-dc3fbd9205cf4027a4455d1f415e0478 (rescaled, flat far version added)
 
 ## Free To Use
@@ -46,6 +46,7 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - "Treasure Chest" by pau.raurellgomis, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/987558ee30d74031bf85328c9100fa0d (resized, made lighter)
 
 ## The Later Areas (Sketchfab, CC BY 4.0)
+- Medieval Treasure Chest (animated) by TheoKain (CC BY 4.0): https://sketchfab.com/models/719d7c1639a64cdebb878fdf1ce26dcf (made lighter for this game)
 - Medieval Market Asset Pack by vmatthew (CC BY 4.0): https://sketchfab.com/models/006ffc4ac5f34a1782f567b07e6605f2 (made lighter for this game)
 - Fence by apariciosilva3D (CC BY 4.0): https://sketchfab.com/models/1514b58714ba4532af673b69804a1755 (made lighter for this game)
 - Woodpile by apariciosilva3D (CC BY 4.0): https://sketchfab.com/models/fcd5d5993be64ca38ef8ae2926574874 (made lighter for this game)

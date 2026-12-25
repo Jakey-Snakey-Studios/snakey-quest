@@ -190,3 +190,4 @@ body.large #way{font-size:24px}body.large #prize{max-width:calc(var(--u)*640)}bo
 body.mild #red{box-shadow:inset 0 0 90px 0 #d0140c80;transition:opacity .25s}body.mild #marks i.on,body.mild #st.full #stb{animation:none}
 /* a boss has his name and his bar at the top: the line about the streak goes under them */
 #hud:has(#foe:not([hidden])) #streak{position:absolute;left:0;right:0;top:calc(var(--u)*190 - 24px)}
+#use.no{border-left-color:#b9896a;color:#d8c8b0;font-size:calc(var(--u)*24)}
