@@ -1,7 +1,15 @@
 # Changelog
 
+## 0.2.0 The Whole Story (25 Dec 2026)
+- The full game, from the opening to the ending and credits: Castle Town, the forest, the ruined village, the mountain pass and the crypt.
+- New combat: strike, counter, stun and dodge, with magic and the giant snake.
+- Bosses in three parts, captains who can get away, and camps with their own rules.
+- Loot, gear you can see, skills, a journal, side quests, notes and hidden chests.
+- Music and sounds for every place, new menus, three difficulties and saved games.
+- Touch controls on phones and iPads, built into the game.
+
+
 ## Touch Controls — 2026-12-24 (test page only, /next/)
-Jacob, 24 Dec: "make sure everything has the correct touch controls."
 - First touch controls: a thumb stick to move, drag on the right to look, and buttons for Strike, Heavy, Bolt, Blast, Guard, Roll, Kick / Cobra and pause. It all lives in next/touch.js, which acts as a controller, so the game's own code is unchanged. A real controller takes over when used.
 
 ## 0.1.0 (24 Dec 2026)

@@ -1,7 +1,10 @@
 /* Street, pavement, kerbs and ground decals. */
 import * as THREE from 'three';
 const TL = new THREE.TextureLoader();
-export const tex = (u, srgb, rx = 1, ry = rx) => { const t = TL.load(u); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 16; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
+/* the pictures still on their way. A place waits for them (but not for ever) before it is shown, or its ground is black for a moment */
+const late = new Set();
+export const pictures = (most = 9000) => Promise.race([Promise.all([...late]), new Promise(r => setTimeout(r, most))]);
+export const tex = (u, srgb, rx = 1, ry = rx) => { let ok; const p = new Promise(r => { ok = () => { late.delete(p); r(); }; }); late.add(p); const t = TL.load(u, ok, undefined, ok); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = 16; if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 
 /* tiling fractal noise, RGBA = four independent fields */
 let nt; export function noise2D() {
