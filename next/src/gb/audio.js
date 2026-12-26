@@ -1,5 +1,7 @@
 /* Real recordings only (Sonniss GDC bundles, CC0 Freesound, and the songs named in CREDITS.md). */
 import { get as bytes } from './net.js';
+/* No music at all for now: the game keeps its air, steps, blades and voices. Set this to false to bring songs back */
+const NO_SONGS = true;
 /* THE SONGS. To swap one, put the new mp3 in assets/music, change the name here, and add its credit line to CREDITS.md.
    vol: how loud, 0 to 1. loop: plays on without a break. rest: seconds of only air between plays, picked between the two. null: no song */
 export const SONGS = {
@@ -44,6 +46,8 @@ export const silent = () => !!ctx && ctx.state !== 'running';
 for (const n of ['pointerdown', 'keydown', 'touchend']) addEventListener(n, () => { if (silent()) resume(); }, true);
 /* pan is -1..1 across the screen; gap stops the same sound stacking up */
 export function play(name, vol = 1, { pan = 0, rate = 1, vary = .05, gap = 0, delay = 0 } = {}) {
+  if (NO_SONGS && name === 'win') return; /* the little tune for a prize is music too */
+
   if (!ctx || ctx.state !== 'running') return; const t = ctx.currentTime; if (gap && t - (last[name] || 0) < gap) return; last[name] = t;
   let k = name; if (SET[name]) { do k = name + (1 + (Math.random() * SET[name] | 0)); while (k === last['_' + name] && SET[name] > 1); last['_' + name] = k; } const b = B[k]; if (!b) { if (SET[name] || SOLO.has(name) || ONE.includes(name)) take(k); return; }
   const s = ctx.createBufferSource(), g = ctx.createGain(), p = ctx.createStereoPanner(); s.buffer = b; s.playbackRate.value = rate * (1 + (Math.random() - .5) * 2 * vary); g.gain.value = vol; p.pan.value = Math.max(-.8, Math.min(.8, pan)); s.connect(g).connect(p).connect(master); s.start(t + delay);
@@ -71,6 +75,7 @@ const after = s => { clearTimeout(timer); timer = setTimeout(sing, s * 1000); };
 function rest(d) { if (d.w.rest && !d.el.ended) spot[d.song] = d.el.currentTime; clearTimeout(d.nap); clearTimeout(d.off); ramp(d.g, 0, FADE); d.until = performance.now() + FADE * 1000; d.off = setTimeout(() => { d.off = 0; d.el.pause(); }, FADE * 1000 + 80); }
 /* start the song that is wanted now on the free player, and let the other one go */
 function sing() {
+  if (NO_SONGS) return;
   clearTimeout(timer); timer = 0; due = false; const w = SONGS[want]; if (!w || !D) return; if (held || silent()) { due = true; return; }
   const d = D.find(x => x !== live && !x.off); if (!d) { const n = Math.min(...D.filter(x => x !== live).map(x => x.until)); return after(Math.max(.1, (n - performance.now()) / 1000 + .12)); }
   if (d.song !== w.song) { d.el.src = 'assets/music/' + w.song + '.mp3'; d.song = w.song; } d.el.currentTime = w.rest && spot[w.song] || 0; const old = live; live = d; d.w = w; ramp(d.g, w.vol, FADE); if (old) rest(old);
@@ -78,7 +83,7 @@ function sing() {
 }
 /* which moment it is: a name from SONGS. Safe to call every frame */
 export function music(state) {
-  if (state === want || !(state in SONGS)) return; want = state; if (!ctx) return; const w = SONGS[state]; clearTimeout(timer); timer = 0; due = false; airK = state === 'boss' || state === 'raid' || state === 'fight' ? .5 : 1; mix(1.5, true);
+  if (state === want || !(state in SONGS)) return; want = state; if (!ctx) return; const w = SONGS[state]; clearTimeout(timer); timer = 0; due = false; airK = NO_SONGS ? 1 : state === 'boss' || state === 'raid' || state === 'fight' ? .5 : 1; mix(1.5, true);
   if (live && w && live.song === w.song) { live.w = w; if (!held) ramp(live.g, w.vol, FADE); return; } if (live) { rest(live); live = null; } if (w) { const s = w.rest ? ((calm[w.song] || 0) - performance.now()) / 1000 : 0; if (s > 0) after(s); else sing(); }
 }
 /* how far the songs and the air are turned down, and why. duck: a page, an execution or a scene. talk: somebody speaks while he plays, about 4 dB. lull: nearly nothing, just before a boss comes. All three are safe to call every frame, and the lowest wins */
@@ -104,7 +109,7 @@ export function faraway(dt, calm) {
   play(farN, .35 + Math.random() * .2, { pan: (Math.random() < .5 ? -1 : 1) * (.35 + Math.random() * .4), vary: .06 }); farW = farN; farN = ''; farT = 40 + Math.random() * 80;
 }
 /* how loud the songs are, 0 to 1, remembered. No number: just tell */
-export const setMusic = v => { if (typeof v !== 'number') return mus0; mus0 = v; if (mus && !muted) mus.gain.setTargetAtTime(v, ctx.currentTime, .03); try { localStorage.setItem('sq-music', String(v)); } catch { /* private window */ } return v; };
+export const setMusic = NO_SONGS ? null : v => { if (typeof v !== 'number') return mus0; mus0 = v; if (mus && !muted) mus.gain.setTargetAtTime(v, ctx.currentTime, .03); try { localStorage.setItem('sq-music', String(v)); } catch { /* private window */ } return v; };
 /* the songs stop on the pause screen, and everything stops while the page is hidden */
 function hold() { const h = paused || document.hidden; if (h === held || !ctx) return; held = h; const d = live; if (h) { if (d) { ramp(d.g, 0, .3); clearTimeout(d.nap); d.nap = setTimeout(() => d.el.pause(), 350); } } else if (d) { clearTimeout(d.nap); d.el.play().catch(() => { if (live !== d || held) return; live = null; after(2); }); ramp(d.g, d.w.vol, .8); } else if (due) sing(); }
 export const pauseMusic = on => { on = !!on; if (on !== paused) { paused = on; hold(); } };

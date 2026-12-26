@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 Steel And Silence (26 Dec 2026, test page only: /snakey-quest/next/)
+- All music is off, including the short prize tune and the Music row in Settings. The sounds of each place, the fighting and the voices stay.
+
 ## 0.3.0 Blade And Thunder (26 Dec 2026, test page only: /snakey-quest/next/)
 Combat
 - Finishers rebuilt: 17 scenes in which every stab, cut and kick is pinned to a point on the enemy's body. Every boss falls on camera.
