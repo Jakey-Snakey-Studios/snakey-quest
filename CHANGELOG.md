@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.3.0 Blade And Thunder (26 Dec 2026, test page only: /snakey-quest/next/)
+Combat
+- Finishers rebuilt: 17 scenes in which every stab, cut and kick is pinned to a point on the enemy's body. Every boss falls on camera.
+- More moves for Jakey: 14 strikes and closers, five counters, three dodges (side-step, roll, vault over an enemy) and combos that change with angle and distance.
+- Ordinary enemies now have three to five attacks each. Trolls can sweep, kick, stomp and charge, and dragonkin can spin and pounce. The raised arm is easy to read and the hit lands when the hand does.
+- Deaths match the killing blow: cut from the side, run through, launched, burnt or frozen.
+- A strike pressed slightly too early is kept and no longer lost. Enemies cannot hit from outside their ring.
+
+Magic
+- Storm, fire and frost look, sound and behave differently, each with a tap, a held Great Spell and a blast.
+- Magic works with the sword: a heavy strike shatters frozen enemies and flares burning ones.
+
+Interface
+- New play screen: health, magic, spells and potions in one block that fades when nothing is happening.
+- New gear, skills, map, moves, shop and settings pages, with a plain reading font, text sizes and item comparison.
+- Every settings row works with the A button. Story lines are still spoken with Story Camera off.
+
+Speed And Loading
+- No more short freezes in the first fights of the village, pass and crypt.
+- The first load is about 45 MB smaller. A dropped connection is tried again on its own; if a file still cannot load, the game says so and lets you try again.
+
 ## 0.2.1 Locked And Latched (25 Dec 2026)
 - Treasure chests now start closed, with a new model and a gold glint so you can spot them.
 - Walk up and press A (E on the keyboard) and Jakey kneels, undoes the latches and lifts the lid to take the loot.
