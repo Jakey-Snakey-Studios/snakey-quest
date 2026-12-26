@@ -24,6 +24,9 @@ Speed And Loading
 - No more short freezes in the first fights of the village, pass and crypt.
 - The first load is about 45 MB smaller. A dropped connection is tried again on its own; if a file still cannot load, the game says so and lets you try again.
 
+## 0.2.2 Steel And Silence (26 Dec 2026)
+- All music is off, including the short prize tune and the Music row in Settings. The sounds of each place, the fighting and the voices stay.
+
 ## 0.2.1 Locked And Latched (25 Dec 2026)
 - Treasure chests now start closed, with a new model and a gold glint so you can spot them.
 - Walk up and press A (E on the keyboard) and Jakey kneels, undoes the latches and lifts the lid to take the loot.
