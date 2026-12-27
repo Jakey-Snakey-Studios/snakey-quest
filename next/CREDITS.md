@@ -17,6 +17,9 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Forest rocks, rock face, ferns, stump, fallen trunk and the three forest ground textures: Poly Haven, CC0
 - Snow on the banks of the mountain pass (Snow 02): Poly Haven, CC0 (made smaller)
 - Ground textures and road decals: ambientCG, CC0
+- Hide on the skins of the foes (assets/tex/hide.webp): Leather 030, ambientCG, CC0 (its relief and its grain put into one picture)
+- Soft shading where things meet (lib/n8ao.js): N8AO 2.1.2 by N8python, CC0
+- Stone of the crypt (inside assets/areas/crypt.glb, on the model Crypt of Kings below, whose painted stone, gold and cloth were replaced): Bricks 111 A, Bricks 113 A and Concrete 036, ambientCG, CC0
 - Ghoul, Goblin and Warrok (troll) characters, the Paladin armour Jakey wears, and all enemy animation clips: Adobe Mixamo, under Mixamo terms
 - Wicker Basket 01 by Kuutti Siitonen, Poly Haven, CC0 (lighter version)
 - Wooden Bucket 01 by James Ray Cock, Poly Haven, CC0 (lighter version)
@@ -31,7 +34,6 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Celandine 01 by Rob Tuytel, Rico Cilliers, Poly Haven, CC0 (lighter version)
 - Shrub 02, Poly Haven, CC0 (lighter version)
 - Dry Branches Medium 01 by Rico Cilliers, Poly Haven, CC0 (lighter version)
-- Sounds: Sonniss GDC audio bundles, royalty-free (344 Audio, Justsoundeffects, Rescopic Sound, BluezoneCorp and others)
 - Knight D Pelegrini (townsfolk and the Fallen Knights) and Jakey's calm stance and walk: Adobe Mixamo, under Mixamo terms
 - Icons in assets/ui: Lorc, Delapouite, Skoll, Sbed and Willdabeast, game-icons.net, CC BY 3.0
 - Fire, smoke, explosion and shock pictures (assets/fxs): Unity Labs, CC0
@@ -74,17 +76,159 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Ice Cluster Low Poly by chrismartin1337 (CC BY 4.0): https://sketchfab.com/3d-models/f41e9e286a0d4a2f86d3a1aa3cf66188 (made lighter for this game, used for the frost spells)
 - Wooden Bridge Pack by padmadev_designs (CC BY 4.0): https://sketchfab.com/models/bbcda64fe4fa4af29edf096c6e039ae2 (made lighter for this game)
 
-## Music
-- Music by Kevin MacLeod (incompetech.com), licensed under Creative Commons: By Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: converted to mono, lower bitrate, volume-levelled
-  - assets/music/aurea-carmina.mp3: "Aurea Carmina" (title, ending; its last bars are also the win cue, assets/sfx/win.mp3)
-  - assets/music/avec-soin.mp3: "Avec Soin" (Castle Town)
-  - assets/music/meditation-impromptu-01.mp3: "Meditation Impromptu 01" (forest)
-  - assets/music/gymnopedie-no-1.mp3: "Gymnopedie No 1" (village)
-  - assets/music/meditation-impromptu-02.mp3: "Meditation Impromptu 02" (pass)
-  - assets/music/cipher.mp3: "Cipher" (crypt)
-- assets/music/mars_fight.mp3 and mars_boss.mp3: Gustav Holst, "Mars, the Bringer of War" from The Planets, performed by the United States Air Force Heritage of America Band (public domain recording, Wikimedia Commons). Cut into a fight section and a boss section
+## Blows, Voices, Spells And Foley (assets/sfx, cut by tools/cut_feel.sh; which recording is in which set)
+- All of these are recordings, cut, layered, pitched and levelled for this game. Which file is cut where: tools/cut_feel.py
+- From the Sonniss GDC audio bundles 2016 to 2024, royalty-free (https://sonniss.com/gameaudiogdc):
+  - 1 recording from "Cinematic Fight Vol. 1", 344 Audio (Sonniss GDC): v_fallen_die, v_fallen_hurt
+  - 2 recordings from "Historical Weapons Vol. 2", 344 Audio (Sonniss GDC): body_bone, ring, wood
+  - 3 recordings from "Dinosaurs Vol. 1", 344 Audio (Sonniss GDC): v_dragon_attack, v_dragon_hurt, v_dragon_idle, v_spider_alert, v_spider_die
+  - 3 recordings from "Dinosaurs Vol. 2", 344 Audio (Sonniss GDC): body_chitin, body_flesh, v_dragon_alert, v_dragon_attack, v_dragon_die, v_dragon_idle, wet
+  - 1 recording from "The Closet", 3maze (Sonniss GDC): cloth, dodge
+  - 2 recordings from "Organic Whooshes", Airborne Sound (Sonniss GDC): dodge, fcast, icast, swing_l, whoosh_m, whoosh_s
+  - 1 recording from "Snow Steps", Alexander Fokshtein (Sonniss GDC): gr_snow
+  - 3 recordings from "Bones & Blood - Gore Elements", Articulated Sounds (Sonniss GDC): body_bone, body_chitin, body_flesh, edge_blade, shatter, stab_in, stab_out, wcast
+  - 3 recordings from "Yeti Monster", Articulated Sounds (Sonniss GDC): hiss, throat, v_golem_idle, v_troll_hurt, v_troll_idle
+  - 3 recordings from "Wooden Staffs and Sword Fight", The AudioVille (Sonniss GDC): body_bone, jaw
+  - 1 recording from "Alien Tripod", BluezoneCorp (Sonniss GDC): v_golem_alert, v_golem_die
+  - 1 recording from "Steampunk Weapon And Textures", BluezoneCorp (Sonniss GDC): fhit
+  - 3 recordings from "High Voltage", BluezoneCorp (Sonniss GDC): arc, zblast, zcast, zhit
+  - 4 recordings from "Stone Impact", BluezoneCorp (Sonniss GDC): bigstep, body_stone, burst, gr_stone, quake, v_golem_hurt
+  - 2 recordings from "Bag Foley", Borg Sound (Sonniss GDC): bigstep, cloth, fall_b, fall_m, fall_s, land, roll
+  - 3 recordings from "Hand-to-Hand Combat - Body Hits & Vocal Excursions", The Chris Alan (Sonniss GDC): bigstep, body_hide, drop, edge_blunt, fall_b, fall_m, low_heavy, low_light, v_golem_attack
+  - 1 recording from "Essential Scifi", Chupapsound (Sonniss GDC): v_demon_attack
+  - 1 recording from "Robotic Creatures Sound FX", DavidDumais (Sonniss GDC): v_golem_alert
+  - 2 recordings from "Explosion SFX Pack", DavidDumais (Sonniss GDC): burn, fblast, fhit, iblast, nova
+  - 4 recordings from "Medieval Armor and Impacts", Double Trouble Audio (Sonniss GDC): armour, body_plate, parry, roll, shield
+  - 1 recording from "Horses", G4F SFX (Sonniss GDC): strike, v_demon_idle, v_dragon_idle
+  - 1 recording from "Footstep and Foley Sounds", Gamemaster Audio (Sonniss GDC): armour, roll
+  - 1 recording from "Punch and Combat Sounds", Gamemaster Audio (Sonniss GDC): icast, swing_l, whoosh_s
+  - 2 recordings from "Animal Sounds", Gamemaster Audio (Sonniss GDC): hiss, hisslong, snake_hurt, strike, v_troll_hurt
+  - 4 recordings from "Punch Sound Pack", Gamemaster Audio (Sonniss GDC): bigstep, body_flesh, body_hide, burst, drop, edge_blunt, fall_b, fhit, hhit, low_heavy, low_light, nova, quake, zblast
+  - 4 recordings from "Troll Monster Vocalizations", Gamemaster Audio (Sonniss GDC): v_troll_alert, v_troll_attack, v_troll_die, v_troll_hurt, v_troll_idle
+  - 2 recordings from "Designed Fire", Gregor Quendel (Sonniss GDC): burn, fblast, fcast, fhit
+  - 2 recordings from "Hidden Voices- Bodyboard", InspectorJ (Sonniss GDC): v_stalker_alert, v_stalker_hurt
+  - 1 recording from "Shetland Pony Vox", Jack Powell (Sonniss GDC): throat
+  - 1 recording from "Ultimate Cloth and Prop Collection", Joshua Reinhardt (Sonniss GDC): slide
+  - 4 recordings from "Melee Weapons", Justsoundeffects (Sonniss GDC): body_flesh, body_hide, body_plate, clatter, edge_blade, edge_steel, jaw, parry, shield, stab_in, stab_out
+  - 4 recordings from "6Monsters", Lukas Tvrdon (Sonniss GDC): v_demon_alert, v_demon_die, v_demon_idle, v_stalker_die, v_stalker_idle
+  - 4 recordings from "CREATURES ZONE", MatiasMacSD (Sonniss GDC): v_demon_die, v_demon_hurt, v_dragon_alert, v_fallen_attack
+  - 1 recording from "The Mouth", Matt Script (Sonniss GDC): v_stalker_alert
+  - 1 recording from "Glass", Mechanical Wave (Sonniss GDC): iblast, ihit, shatter
+  - 2 recordings from "Sound Effects Collection", Mechanical Wave (Sonniss GDC): creep, gain
+  - 4 recordings from "Rock,Brick and Dirt - Part 02", Mechanical Wave (Sonniss GDC): body_stone, burst, fall_b, gburst, gr_dirt, quake, v_golem_die, v_golem_hurt
+  - 3 recordings from "Monsters", Olivier Girardot (Sonniss GDC): body_hide, jaw, v_demon_attack, v_fallen_attack, v_fallen_hurt, v_fallen_idle, v_troll_alert, v_troll_attack
+  - 2 recordings from "Cinematic Transitions for Editors Volume 2", Orbital Emitter (Sonniss GDC): omen, snake_die, v_golem_idle
+  - 1 recording from "BLOODBATH", PMSFX (Sonniss GDC): body_flesh, stab_in
+  - 1 recording from "The Metal Hit Sweeteners Library", Pole Position (Sonniss GDC): clatter
+  - 2 recordings from "Distinct Whooshes", Rescopic Sound (Sonniss GDC): gain, nova, omen, whoosh_b
+  - 1 recording from "Hero", Rock The Speakerbox (Sonniss GDC): armour
+  - 3 recordings from "Melee", Rock The Speakerbox (Sonniss GDC): bigstep, body_bone, body_hide, dodge, edge_blade, edge_blunt, icast, jaw, low_heavy, low_light, swing_h, swing_l, wcast, whoosh_m, whoosh_s, zcast, zhit
+  - 2 recordings from "Videogame Foley Essentials Vol. II", Sonic Bat (Sonniss GDC): body_chitin, burn, fhit, icast
+  - 2 recordings from "Gore", Sound Spark (Sonniss GDC): body_flesh, stab_in, wet
+  - 2 recordings from "Magic Spells, Buffs and Attacks", Sound Spark (Sonniss GDC): edge_magic, fcast, fhit, hcast, hhit
+  - 1 recording from "Tiny Transitions 2", SoundBits (Sonniss GDC): cloth
+  - 2 recordings from "Drag & Slide", SoundBits (Sonniss GDC): dive, drag, slide
+  - 2 recordings from "Whooshes & Impacts 2", SoundBits (Sonniss GDC): hcast, strike, swing_h, whoosh_b
+  - 3 recordings from "Just Whoosh 3 Whoosh Essentials", SoundBits (Sonniss GDC): dodge, edge_magic, fcast, roll, swing_h, swing_l, whoosh_b, whoosh_m, whoosh_s
+  - 4 recordings from "Just Gore Add On", SoundBits (Sonniss GDC): body_bone, body_chitin, body_flesh, edge_blade, hhit, stab_in, stab_out, wcast, wet
+  - 4 recordings from "Screams & Shouts 2 - Monsters", SoundBits (Sonniss GDC): v_fallen_alert, v_fallen_die, v_fallen_idle, v_stalker_alert, v_stalker_hurt
+  - 1 recording from "Gore", SoundMorph (Sonniss GDC): body_flesh, wet
+  - 4 recordings from "Monster Within", SoundMorph (Sonniss GDC): v_demon_alert, v_demon_hurt, v_fallen_hurt, v_stalker_attack, v_stalker_idle
+  - 1 recording from "Halloween 101", Soundopolis (Sonniss GDC): edge_blade
+  - 2 recordings from "Icy Snow 2 HD", Soundopolis (Sonniss GDC): edge_magic, iblast, ihit, shatter
+  - 1 recording from "Foley Elements Foliage", Soundrangers (Sonniss GDC): body_chitin
+  - 1 recording from "Foley Elements Ice and Snow", Soundrangers (Sonniss GDC): creep, icast, ihit
+  - 4 recordings from "Foley Elements Rocks, Dirt And Stone", Soundrangers (Sonniss GDC): bigstep, body_stone, burst, dive, drop, fblast, gburst, low_heavy, quake, v_golem_hurt, v_golem_idle
+  - 1 recording from "Soccer SFX", Stuart Duffield (Sonniss GDC): bigstep, body_hide, edge_blunt, low_heavy, low_light
+  - 1 recording from "Cloths & Sponges Foley", TheWorkRoom Audio Post (Sonniss GDC): cloth
+  - 1 recording from "Edward Foleyart Collection Add-On Extended Footsteps", Tovusound (Sonniss GDC): dodge, gr_stone, land, roll
+  - 1 recording from "Horsin' Around - Character Play Set", UberDuo (Sonniss GDC): strike
+- From Freesound, every licence read on its page on 21 or 26 December 2026:
+  - "zombie attack" by 3Zander_Games, freesound.org/s/680756, CC0: v_ghoul_attack
+  - "Rattle_Snake" by 7h3_lark, freesound.org/s/268580, CC0: hisslong, rattle, snake_die
+  - "Zombie moaning" by 8oni, freesound.org/s/394843, CC0: v_ghoul_hurt
+  - "IceFromFreezer44" by ahill86, freesound.org/s/206155, CC0: creep, iblast
+  - "Creature groan zombie moan" by AKkingStudio, freesound.org/s/784770, CC0: v_ghoul_die
+  - "Z-Fem 04b - Attack" by angelkunev, freesound.org/s/560590, CC0: v_stalker_attack
+  - "Z-Roar 04a" by angelkunev, freesound.org/s/560594, CC0: v_ghoul_attack
+  - "Undead Moan 4" by AntumDeluge, freesound.org/s/417827, CC0: v_ghoul_idle
+  - "Dragon Death" by bevibeldesign, freesound.org/s/366096, CC0: snake_hurt, v_dragon_die
+  - "zombie_moan" by bigmonmulgrew, freesound.org/s/346626, CC0: v_ghoul_hurt
+  - "rattlesnake" by bjelicvuk, freesound.org/s/733002, CC0: v_spider_attack
+  - "Snake Tongue Hiss" by bowlingballout, freesound.org/s/678971, CC0: v_spider_alert, v_spider_die
+  - "monster attacking 0" by c64cosmin, freesound.org/s/588724, CC0: v_fallen_attack, v_stalker_attack
+  - "Swords Clash - High Quality #2" by Christopherderp, freesound.org/s/364530, CC0: body_plate, parry
+  - "Aggressive Imp Snarl (Slowed Down)" by ChuckChuckGoof, freesound.org/s/743299, CC0: v_goblin_attack, v_goblin_hurt
+  - "Zombie Groan" by ChuckChuckGoof, freesound.org/s/559558, CC0: v_ghoul_idle
+  - "Metal_Sword_Parry_Impact_Hit_4" by chungkury, freesound.org/s/760636, CC0: body_plate, parry
+  - "Slithering Alien Depths SFX" by CVLTIV8R, freesound.org/s/885044, CC0: hisslong, snake_die
+  - "Angry spider monster" by Darsycho, freesound.org/s/505185, CC0: v_spider_alert, v_spider_attack, v_spider_die, v_spider_hurt
+  - "Tiny vicious creature 2" by Darsycho, freesound.org/s/448194, CC0: v_goblin_alert, v_goblin_attack, v_goblin_die, v_goblin_hurt, v_goblin_idle
+  - "Body fall_01" by deleted_user_2104797, freesound.org/s/346695, CC0: fall_b, fall_m
+  - "Monster Guttural Growl, Dry" by DeqstersLab, freesound.org/s/734900, CC0: v_fallen_alert, v_fallen_idle
+  - "zombie growl" by drdock, freesound.org/s/740007, CC0: v_ghoul_attack
+  - "zombie death" by dreggsome, freesound.org/s/744096, CC0: v_ghoul_die
+  - "Body fall" by DylanTheFish, freesound.org/s/417994, CC0: fall_b, fall_m
+  - "Zombie Growl 01" by Ezcah, freesound.org/s/204821, CC0: v_ghoul_alert
+  - "goblin dying in fight" by Fenodyrie, freesound.org/s/565928, CC0: v_goblin_die
+  - "Rain and Thunder 3" by FlatHill, freesound.org/s/237732, CC0: zblast, zhit
+  - "Zombie_Death" by Go2SleepD, freesound.org/s/641403, CC0: v_ghoul_die
+  - "chainmail on metal" by itinerantmonk108, freesound.org/s/740037, CC0: clatter
+  - "Body falling to floor" by jmdh, freesound.org/s/181177, CC0: fall_b, fall_m
+  - "Sword_Clash (7)" by JohnBuhr, freesound.org/s/326868, CC0: body_plate, edge_steel, parry
+  - "ZombieDeath" by JollyGreenZ, freesound.org/s/534602, CC0: v_troll_die
+  - "Bag of chainmail chunks" by kermite607, freesound.org/s/361798, CC0: armour, land, mail
+  - "Zombie Moan" by ketamineface, freesound.org/s/242069, CC0: v_ghoul_idle
+  - "groan" by Kneeling, freesound.org/s/473525, CC0: v_ghoul_idle
+  - "Creepy noise/growl" by Lehxra, freesound.org/s/580846, CC0: v_stalker_alert
+  - "BODY FALL - V HVY - DIRT" by leonelmail, freesound.org/s/504626, CC0: burst, dive, fall_b
+  - "creatures-low-with-insects" by MinigunFiend, freesound.org/s/175223, CC0: v_spider_idle
+  - "creatures-scuttle-fast-01" by MinigunFiend, freesound.org/s/175226, CC0: v_spider_idle
+  - "Large Swede Stab with Whoosh" by minituffy, freesound.org/s/385966, CC0: body_flesh
+  - "Weird Zombie Moan" by mrh4hn, freesound.org/s/426638, CC0: v_stalker_idle
+  - "Zombie Choking" by mrh4hn, freesound.org/s/426637, CC0: v_ghoul_hurt
+  - "Zombie Moan" by mrh4hn, freesound.org/s/426628, CC0: v_ghoul_idle
+  - "Parry" by Nalgotico, freesound.org/s/737537, CC0: body_plate, edge_steel, shield
+  - "stabs" by nicktermer, freesound.org/s/259542, CC0: body_flesh
+  - "zombie growl 1" by OozerName, freesound.org/s/804460, CC0: v_ghoul_alert
+  - "Zombie Groan 0" by OwNathan, freesound.org/s/754438, CC0: v_fallen_hurt
+  - "Zombie Groan 3" by OwNathan, freesound.org/s/754441, CC0: v_ghoul_alert
+  - "Siseo Hiss" by Podcapocalipsis, freesound.org/s/560773, CC0: hiss
+  - "Creature's Last Breath" by qubodup, freesound.org/s/813270, CC0: v_fallen_die, v_golem_attack, v_troll_die
+  - "Dragon Hurt" by qubodup, freesound.org/s/442966, CC0: v_dragon_hurt
+  - "Elephant Scream (Fake)" by qubodup, freesound.org/s/442879, CC0: v_dragon_attack
+  - "Various groans & moans for goblin or imp enemies attacking or taking damage in CRPG game" by randbsoundbites, freesound.org/s/868445, CC0: v_goblin_hurt
+  - "Various growls & roars for monster or beast enemies attacking or taking damage in CRPG game" by randbsoundbites, freesound.org/s/868444, CC0: v_troll_alert, v_troll_attack
+  - "dying monster" by rezidentevil, freesound.org/s/396046, CC0: v_stalker_die
+  - "Decayed Zombie Hurt 2" by scorpion67890, freesound.org/s/851777, CC0: v_ghoul_hurt
+  - "Slow Zombie Death" by scorpion67890, freesound.org/s/169058, CC0: v_ghoul_die
+  - "Insect Animal Growl Chitter" by SecureSubset, freesound.org/s/800277, CC0: v_spider_idle
+  - "Monster_Growls_Grunts_10" by SignatureSoundsOrg, freesound.org/s/869056, CC0: v_troll_idle
+  - "Zombie Attack" by soykevin, freesound.org/s/213509, CC0: v_ghoul_alert
+  - "Individual child gasps" by SpliceSound, freesound.org/s/188209, CC0: br_dead, br_hurt
+  - "Young boy, fast breathing for running" by SpliceSound, freesound.org/s/260187, CC0: br_light
+  - "Young boy, grunts for body impact" by SpliceSound, freesound.org/s/260188, CC0: br_heavy, br_hurt
+  - "Goblin Cackle" by spookymodem, freesound.org/s/202096, CC0: v_goblin_idle
+  - "Goblin Death" by spookymodem, freesound.org/s/249813, CC0: v_goblin_die
+  - "Goblin Heavy Breathing" by spookymodem, freesound.org/s/202095, CC0: v_goblin_idle
+  - "Goblin Scream" by spookymodem, freesound.org/s/202100, CC0: v_goblin_die
+  - "INFECTED ZOMBIE MAN DYING GROWL" by spootyskater, freesound.org/s/612699, CC0: v_fallen_die, v_troll_die
+  - "Sword clash 1" by spycrah, freesound.org/s/471095, CC0: body_plate, edge_steel, parry
+  - "Zombie attack Noise" by Sticks5611, freesound.org/s/614674, CC0: v_ghoul_hurt
+  - "Hissing" by tmontgomeryd, freesound.org/s/352449, CC0: v_spider_alert, v_spider_attack, v_spider_die, v_spider_hurt
+  - "Ghostly Whoosh - Horror Game UI" by TommasoMotteran, freesound.org/s/850767, CC0: v_demon_idle
+  - "Zombie Death 1" by tonsil5, freesound.org/s/555412, CC0: v_ghoul_die
+  - "Zombie Growl 5" by tonsil5, freesound.org/s/555417, CC0: v_ghoul_attack
+  - "Zombie growl noise 01" by Vaporpup, freesound.org/s/565788, CC0: v_demon_hurt, v_ghoul_attack
+  - "Sword hits the body" by vdovitsky, freesound.org/s/411122, CC0: edge_blade
+  - "bone break_5" by Vinni_R, freesound.org/s/630594, CC0: body_bone
+  - "Demon Growl for Halloween Spooky Creepy Scary Monster Ghoul Ghost Sounds" by Voices_Of_Marz, freesound.org/s/444445, CC0: v_fallen_alert
+  - "A body falling to the ground, with leaf crush" by Wigglesworth, freesound.org/s/853591, CC0: fall_m, fall_s, gr_dirt
+  - "Snake Hiss" by xoiziox, freesound.org/s/553374, CC0: hiss, hisslong, snake_die
+  - "Hissing Sound" by Yin_Yang_Jake007, freesound.org/s/406089, CC0: hiss
+- Horse cries, "Scared Neighs", by The Red Library (USC Cinema and Sunset Editorial collections), Internet Archive, CC0: v_stalker_die, v_stalker_hurt
 
-## Place Loops, Bell, Cues And Foe Cries (all in assets/sfx, cut by tools/cut_place_sounds.sh)
+## Place Loops, Bell And Cues (all in assets/sfx, cut by tools/cut_place_sounds.sh)
 - air_town, air_pass: wind, freesound.org/s/331892, CC0
 - air_crypt: cave, freesound.org/s/392668, CC0, with single drips from "Dripping Water On Metal Pot Lid", Justsoundeffects, Water in Motion (Sonniss GDC)
 - air_village: "Spring Night Deciduous Forest Many Tawny Owls", Justsoundeffects, Forest Ambiences (Sonniss GDC)
@@ -92,22 +236,11 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - coin1, coin2: "drop-coins-2" by FlatHill, freesound.org/s/211454, CC0
 - drink1, drink2: "Glass Bottle Open 01", Mechanical Wave, Glass, and "Soft Movement 01", Justsoundeffects, Water in Motion (both Sonniss GDC)
 - door1, door2: "Wooden Door, Opening and Closing 09" and "Wooden Door, Door Slams, Impacts 3", Rogue Waves, Creaking Door (Sonniss GDC)
-- roarbig1, atk_big2, die_big1: "T Rex", 344 Audio, Dinosaurs Vol. 1 (Sonniss GDC)
-- roarbig2, atk_beast3, die_big2: "Large Herbivore Roar 01", 344 Audio, Dinosaurs Vol. 2 (Sonniss GDC)
-- atk_big1: "Growl Roar Angry", Chupapsound, Essential Scifi (Sonniss GDC)
-- atk_dead1: "zombie growl" by drdock, freesound.org/s/740007, CC0
-- atk_dead2: "zombie growl 1" by OozerName, freesound.org/s/804460, CC0
-- atk_dead3: "Zombie Growl 5" by tonsil5, freesound.org/s/555417, CC0
-- atk_beast1: "Pig Squeal and Snort 18", Mechanical Wave, Farm Animals (Sonniss GDC)
-- atk_beast2: "Raptor Flair", 344 Audio, Dinosaurs Vol. 1 (Sonniss GDC)
-- atk_spider1, die_spider1: "Hatchling Calling Out", 344 Audio, Dinosaurs Vol. 1; atk_spider2, die_spider2: "Raptor Flair", the same pack. With "Fizzing Effervescent Tablets 03", Justsoundeffects (attacks) and "Dry Tree Branches Contact 024", Sonic Bat, Videogame Foley Essentials Vol. II (deaths) (all Sonniss GDC)
-- atk_stone1, atk_stone2, die_stone1, die_stone2: "Debris Rock Collapse Earthquake Rumble Large 005", Alien Tripod, with "Stone Impact 015" and "041", all BluezoneCorp (Sonniss GDC)
 
 ## Footsteps, Far Sounds, Page And Chime (all in assets/sfx, cut by tools/cut_place_sounds.sh)
 - step_stone1 to 6 (town, crypt): stone footsteps by Fantozzi (CC0): https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
-- step_snow1 to 6 (pass): sand footsteps from the same set by Fantozzi (CC0), slowed and dulled to pass for packed snow
+- step_snow1 to 6 (pass): "Snow Footstep Light Slow", Alexander Fokshtein, Snow Steps (Sonniss GDC)
 - step_dirt1 to 6 (forest, village): gravel footsteps by Ali_6868 (CC0): https://freesound.org/people/Ali_6868/packs/21608/ with leaf footsteps by TinyWorlds (CC0): https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
-- creak1 to 3 (his armour): "Shears Slide Open Close 01", Mechanical Wave, Sound Effects Collection (Sonniss GDC), slowed down
 - page1, page2: "Large Book Squeak Page Turn 01", Mechanical Wave, Cardboard and Paper (Sonniss GDC)
 - found: "Metallic Bell 22", Mechanical Wave, Sound Effects Collection (Sonniss GDC), struck twice
 - far_owl1, far_owl2: "Spring Night Deciduous Forest Many Tawny Owls", Justsoundeffects, Forest Ambiences (Sonniss GDC)

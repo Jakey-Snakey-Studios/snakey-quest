@@ -1,4 +1,4 @@
-/* The display at the bottom of the screen: builds it once, then writes only what has changed. The look is in hud.css. main.js hands over the numbers every frame */
+/* The display in the lower left corner of the screen: builds it once, then writes only what has changed. The look is in hud.css. main.js hands over the numbers every frame */
 import { touch } from './lesson.js';
 const $ = i => document.getElementById(i), pic = n => `--i:url(${new URL(`assets/ui/${n}.svg`, document.baseURI)})`;
 export const icon = (n, c = '') => `<span class="ic" style="${pic(n)}${c ? ';color:' + c : ''}"></span>`;
@@ -29,7 +29,7 @@ export class Hud {
     const c = s.cobra; this.set('cob', c.k.toFixed(3), v => $('st').style.setProperty('--s', v)); this.cls('st', 'full', c.full); this.cls('st', 'out', c.out); this.cls('st', 'lost', c.lost); this.cls('st', 'go', c.go); this.set('stl', c.lost ? 'The Cobra Is Taken' : c.word, v => { $('stl').textContent = v; });
     /* the offer of an execution stands only while there is somebody to do it to. It is still his when the next foe comes */ const go = s.ready && s.fight;
     this.set('streak', go ? tap ? -1e4 - s.streak : s.pad ? -1 - s.streak : 1e4 + s.streak : s.streak > 2 ? s.streak : 0, v => { const e = $('streak'); e.innerHTML = !v ? '' : go ? `<b>${s.streak || ''}</b>${cap(tap ? 'Hold Strike' : s.pad ? 'Hold X' : 'Hold Left Click', s.pad)}Execute` : `<b>${v}</b>Hit Streak`; e.classList.toggle('go', !!go); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); });
-    /* quiet when nothing is going on: it goes after five seconds with nobody near, full health and full magic, and is back at once when anything starts */
-    const calm = !s.fight && h > .999 && s.mana > .999 && !s.busy && !c.full; this.idle = calm ? this.idle + dt : 0; const cl = $('hud').classList; this.set('calm', this.idle > 5 && !s.always, v => cl.toggle('calm', v)); this.fightT = s.fight ? 0 : this.fightT + dt; this.set('fight', this.fightT < 2, v => cl.toggle('fight', v));
+    /* quiet when nothing is going on: it goes four seconds after the last foe, and is back at once when anything starts, when he is hurt, spends magic or drinks, and it stays while he is badly hurt */
+    const less = h < (this.h0 ?? 1) - .001 || s.mana < (this.m0 ?? 1) - .004; this.h0 = h; this.m0 = s.mana; const calm = !s.fight && h > .3 && !less && !s.busy; this.idle = calm ? this.idle + dt : 0; const cl = $('hud').classList; this.set('calm', this.idle > 4 && !s.always, v => cl.toggle('calm', v)); this.fightT = s.fight ? 0 : this.fightT + dt; this.set('fight', this.fightT < 2, v => cl.toggle('fight', v));
   }
 }

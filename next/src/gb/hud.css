@@ -1,8 +1,8 @@
-/* What is on the screen while he fights. One cluster at the bottom in the middle, where the eyes already are: health, magic, five things he can do with the key for each, and the Cobra. Everything else is quiet until it matters.
+/* What is on the screen while he fights. One small cluster in the lower left corner, out of the way of his feet: health, magic, five things he can do with the key for each, and the Cobra. It goes when the fighting has been over for four seconds. Everything else is quiet until it matters.
    Two families: Cinzel for names and headings, Alegreya Sans for everything that is read in play. --t is the text size from Settings */
 @font-face{font-family:Alegreya Sans;src:url(../../assets/ui/alegreya-sans-Medium.ttf);font-weight:400 600;font-display:block}
 @font-face{font-family:Alegreya Sans;src:url(../../assets/ui/alegreya-sans-Bold.ttf);font-weight:700 900;font-display:block}
-:root{--u:max(.5px,min(.0926vh,.0585vw));--t:1;--read:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--head:Cinzel,Georgia,serif;--line:0 0 calc(var(--u)*3) #000,0 calc(var(--u)*2) calc(var(--u)*6) #000d;--storm:#b48cff;--fire:#ff8a3c;--frost:#8fd0ff}
+:root{--u:max(.5px,min(.0926vh,.0585vw));--t:1;--read:"Alegreya Sans","Segoe UI",system-ui,sans-serif;--head:Cinzel,Georgia,serif;--line:0 0 calc(var(--u)*3) #000,0 calc(var(--u)*2) calc(var(--u)*6) #000d;--storm:#c3b3f7;--fire:#f59a58;--frost:#a9d8ee}
 body.large{--t:1.3}body.largest{--t:1.55}
 #hud{font-family:var(--read);text-shadow:var(--line)}
 #hud .ic{display:inline-block;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
@@ -11,38 +11,49 @@ body.large{--t:1.3}body.largest{--t:1.55}
 #hud .key.pad{border-radius:calc(var(--u)*24)}
 
 /* ---------- the cluster ---------- */
-#dock{position:absolute;left:50%;bottom:calc(var(--u)*30);width:calc(var(--u)*760);transform:translateX(-50%);display:grid;grid-template-columns:1fr calc(var(--u)*112);column-gap:calc(var(--u)*18);align-items:end;transition:opacity .5s}
+/* everything in it is measured in --u, the same as everywhere else on the screen, and it stands on one dark plate with a thin light rim, so it reads on bright stones, on snow and in the dark */
+#dock{position:absolute;left:calc(var(--u)*56);bottom:calc(var(--u)*50);width:calc(var(--u)*540);display:grid;grid-template-columns:1fr calc(var(--u)*104);column-gap:calc(var(--u)*18);align-items:end;transition:opacity .6s}
+#dock::before{content:'';position:absolute;z-index:-1;inset:calc(var(--u)*-62) calc(var(--u)*-20) calc(var(--u)*-20);border-radius:calc(var(--u)*8);background:linear-gradient(180deg,#0b0806b0,#0b0806e6 45%);border:max(1px,calc(var(--u)*1.5)) solid #a98c5a8c;box-shadow:0 calc(var(--u)*4) calc(var(--u)*22) #000a}
+/* with one kind of magic there is no row of three over the slots, only the word over the Cobra */#dock:has(#els[style*=none])::before{top:calc(var(--u)*-38)}
 #hud.calm #dock{opacity:0}
-body.left #dock{left:calc(var(--u)*40);transform:none}
+/* Bar Position in the settings: in the middle again */
+body.mid #dock{--u:calc(max(.5px,min(.0926vh,.0585vw))*.8);left:50%;bottom:calc(var(--u)*34);width:calc(var(--u)*980);transform:translateX(-50%);align-items:center}
+/* there it is one low row, slots, bars and Cobra, so his feet and the mark round them stay in sight */
+body.mid #dock::before,body.mid #dock:has(#els[style*=none])::before{inset:calc(var(--u)*-12) calc(var(--u)*-18) calc(var(--u)*-16)}
+body.mid #dock>:first-child{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*22);align-items:end}body.mid #slots{position:static;margin-bottom:calc(var(--u)*10)}
+body.mid #dock>:first-child{position:relative}body.mid #els{left:calc(var(--u)*444);bottom:auto;top:calc(var(--u)*-4)}body.mid #st{margin:0}body.mid #stl{bottom:calc(100% + var(--u)*22)}body.mid #life{padding-bottom:calc(var(--u)*2)}
 #slots{display:flex;gap:calc(var(--u)*12);align-items:flex-end;margin-bottom:calc(var(--u)*14)}
-.slot{position:relative;width:calc(var(--u)*68);height:calc(var(--u)*68);background:radial-gradient(circle at 50% 35%,#2b211ae8,#0d0906f0 75%);border:calc(var(--u)*2) solid #7b5a30;border-radius:calc(var(--u)*7);box-shadow:inset 0 0 calc(var(--u)*14) #000c,0 calc(var(--u)*3) calc(var(--u)*10) #000a;color:var(--pale);transition:border-color .15s,filter .15s}
-.slot .ic{position:absolute;inset:calc(var(--u)*11)}
+.slot{position:relative;width:calc(var(--u)*68);height:calc(var(--u)*68);background:radial-gradient(circle at 50% 35%,#43362a,#17110c 78%);border:max(1px,calc(var(--u)*2)) solid #9a7f50;border-radius:calc(var(--u)*5);box-shadow:0 calc(var(--u)*2) calc(var(--u)*8) #000b;color:#fbf0d6;transition:border-color .15s,filter .15s}
+.slot .ic{position:absolute;inset:calc(var(--u)*6) calc(var(--u)*8) calc(var(--u)*10)}#hud .slot::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 calc(var(--u)*1.5) 0 #ffffff1f}
 .slot .cd{position:absolute;inset:0;border-radius:calc(var(--u)*5);background:conic-gradient(#000b calc(var(--c,0)*360deg),#0000 0)}
 .slot .key{position:absolute;left:50%;bottom:calc(var(--u)*-15);transform:translateX(-50%);white-space:nowrap}
 /* the slots stand 80 apart, so the keys under them may grow only a little before they touch */
-#hud .slot .key{min-width:calc(var(--u)*32*min(var(--t),1.2));height:calc(var(--u)*32*min(var(--t),1.2));padding:0 calc(var(--u)*7);font-size:calc(var(--u)*20*min(var(--t),1.2))}
+#hud .slot .key,#hud #st .key{min-width:calc(var(--u)*32*min(var(--t),1.2));height:calc(var(--u)*31*min(var(--t),1.2));padding:0 calc(var(--u)*7);font-size:calc(var(--u)*23*min(var(--t),1.15))}
+/* the letters of the pad are bone on dark here: green and red dots were the loudest thing in a dark wood */
+#dock .key.pad{background:#14100c!important;color:#fff3d6!important;border:max(1px,calc(var(--u)*1.5)) solid #b6965c!important;box-shadow:none!important;text-shadow:none!important}
 .slot b{position:absolute;right:calc(var(--u)*5);top:calc(var(--u)*1);font:700 calc(var(--u)*24)/1.1 var(--read)}
-.slot.off{filter:grayscale(.85) brightness(.62)}.slot.flash{animation:slf .28s ease-out}@keyframes slf{0%{transform:scale(1.13);border-color:#fff0c9}}
+.slot.off{filter:grayscale(.85) brightness(.58)}.slot.flash{animation:slf .28s ease-out}@keyframes slf{0%{transform:scale(1.04);border-color:#d9c08a}}
 .slot.first{width:calc(var(--u)*84);height:calc(var(--u)*84);border-color:currentColor}
 #slots[data-el=storm] .el{color:var(--storm)}#slots[data-el=fire] .el{color:var(--fire)}#slots[data-el=frost] .el{color:var(--frost)}
 .slot .grow{position:absolute;inset:auto 0 0 0;height:calc(var(--g,0)*100%);background:currentColor;opacity:.38;border-radius:calc(var(--u)*5)}
 /* the three kinds of magic, over the first slot */
-#els{position:absolute;left:0;bottom:calc(100% + var(--u)*9);display:flex;gap:calc(var(--u)*7)}
-#els i{position:relative;width:calc(var(--u)*23);height:calc(var(--u)*23);border-radius:50%;background:#0d0906d8;border:calc(var(--u)*2) solid #5c4830;opacity:.75}
+#els{position:absolute;left:0;bottom:calc(100% + var(--u)*11);display:flex;gap:calc(var(--u)*8)}
+#els i{position:relative;width:calc(var(--u)*36);height:calc(var(--u)*36);border-radius:50%;background:#17110c;border:calc(var(--u)*2) solid #6f5a3a;opacity:.7}
 #els i::after{content:'';position:absolute;inset:calc(var(--u)*3);background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-#els i.on{opacity:1;border-color:currentColor;box-shadow:0 0 calc(var(--u)*10) currentColor}#els i.shut{color:#6d6459!important;opacity:.6}
+#els i.on{opacity:1;border-color:currentColor;background:#33291f}#els i.shut{color:#6d6459!important;opacity:.6}
 #els span{position:absolute;left:calc(100% + var(--u)*12);bottom:calc(var(--u)*1);font:700 calc(var(--u)*24*var(--t))/1 var(--read);white-space:nowrap;opacity:0;transition:opacity .25s}#els span.on{opacity:1}
 #hud #life{position:static;width:auto;font-family:var(--read)}
-#life .bar{position:relative;height:calc(var(--u)*24);background:#0a0604d9;border:calc(var(--u)*2) solid #000;outline:calc(var(--u)*1.5) solid #7b5a30;border-radius:calc(var(--u)*3);overflow:hidden}
-#hb,#hlag,#mbar{position:absolute;left:0;top:0;display:block;height:100%}#hb{background:linear-gradient(180deg,#f0604a,#c22a20 55%,#8f1a14)}#hlag{background:#f7dcb0;transition:width .5s .3s ease-out}
-#hp{position:absolute;left:0;right:0;top:0;text-align:center;font:700 calc(var(--u)*22*min(var(--t),1.25))/calc(var(--u)*20) var(--read);z-index:1}
-#mw{margin-top:calc(var(--u)*7)}#mw .bar{height:calc(var(--u)*13)}#mbar{background:linear-gradient(180deg,#cdb0ff,#8f5cf0 60%,#6433c4)}#need{position:absolute;top:0;bottom:0;width:calc(var(--u)*2);background:#fffb}
-#life.hurt{animation:lh .16s}@keyframes lh{30%{transform:translateX(calc(var(--u)*-3))}70%{transform:translateX(calc(var(--u)*3))}}
-#life.few #hb{animation:few .7s infinite alternate}@keyframes few{to{filter:brightness(1.7)}}
+#life .bar{position:relative;height:calc(var(--u)*32);background:#1c0a08;border:calc(var(--u)*2) solid #000;outline:max(1px,calc(var(--u)*2)) solid #e2c78e;border-radius:calc(var(--u)*3);overflow:hidden}
+/* three marks: a quarter, a half, three quarters */#life>.bar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0000 calc(25% - var(--u)*1),#000a 0 calc(25% + var(--u)*1),#0000 0 calc(50% - var(--u)*1),#000a 0 calc(50% + var(--u)*1),#0000 0 calc(75% - var(--u)*1),#000a 0 calc(75% + var(--u)*1),#0000 0)}
+#hb,#hlag,#mbar{position:absolute;left:0;top:0;display:block;height:100%}#hb{background:linear-gradient(180deg,#ff6a50,#e5301f 26%,#c01c12 66%,#8f110b)}#hlag{background:#ffdf9e;transition:width .5s .3s ease-out}
+/* the bar says it all: the number is only for the menus */#hp{display:none}
+#mw{margin-top:calc(var(--u)*7)}#mw .bar{height:calc(var(--u)*16);outline-width:max(1px,calc(var(--u)*1.5));outline-color:#a98c5a;background:#0f0c18}#mbar{background:linear-gradient(180deg,#a99bf0,#7a68cf 45%,#54429f)}#need{position:absolute;top:0;bottom:0;width:calc(var(--u)*2.5);background:#fffd}
+#life.hurt{animation:lh .16s}#life.hurt>.bar{animation:lf .3s ease-out}@keyframes lf{0%{outline-color:#ff4a30;filter:brightness(1.7)}}@keyframes lh{30%{transform:translateX(calc(var(--u)*-3))}70%{transform:translateX(calc(var(--u)*3))}}
+#life.few #hb{animation:few .7s infinite alternate}#life.few>.bar{outline-color:#ff6a50}@keyframes few{to{filter:brightness(1.55)}}
 /* the Cobra: a ring that fills, and a word only when there is something to do */
-#st{position:relative;width:calc(var(--u)*104);height:calc(var(--u)*104);margin:0 0 calc(var(--u)*8);border-radius:50%;color:#ffc65a;background:conic-gradient(currentColor calc(var(--s,0)*360deg),#1b120bcc 0);box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) #000a}
-#st::before{content:'';position:absolute;inset:calc(var(--u)*8);border-radius:50%;background:radial-gradient(circle at 50% 35%,#2b211a,#0d0906 78%)}
-#st .ic{position:absolute;inset:calc(var(--u)*24);color:#8b7a5c;transition:color .3s}#st.full .ic,#st.out .ic{color:#9fe8b0}#st.full{animation:ring .8s infinite alternate}@keyframes ring{to{box-shadow:0 0 calc(var(--u)*30) #ffb52e}}
+#st{position:relative;width:calc(var(--u)*104);height:calc(var(--u)*104);margin:0 0 calc(var(--u)*8);border-radius:50%;color:#e6b95e;background:conic-gradient(currentColor calc(var(--s,0)*360deg),#54452f 0);box-shadow:0 calc(var(--u)*3) calc(var(--u)*10) #000a}
+#st::before{content:'';position:absolute;inset:calc(var(--u)*8);border-radius:50%;background:radial-gradient(circle at 50% 35%,#3a2e22,#120d09 78%)}
+#st .ic{position:absolute;inset:calc(var(--u)*20);color:#cbb68a;transition:color .3s}#st.full .ic,#st.out .ic{color:#ffe7ae}#st.full{animation:ring .8s infinite alternate}@keyframes ring{to{box-shadow:0 0 calc(var(--u)*14) #a87a3a}}
 #st .key{position:absolute;left:50%;bottom:calc(var(--u)*-12);transform:translateX(-50%);opacity:0;transition:opacity .2s}#st.go .key{opacity:1}#st.lost{color:#7a7a7a}
 #stl{position:absolute;left:50%;bottom:calc(100% + var(--u)*8);transform:translateX(-50%);white-space:nowrap;font:700 calc(var(--u)*24*var(--t))/1 var(--read);color:#ffe2a0}
 #hud #grow{grid-column:1/-1;margin:calc(var(--u)*12) 0 0;font:700 calc(var(--u)*24*min(var(--t),1.4))/1 var(--read);gap:calc(var(--u)*18);align-items:center;color:var(--sand)}#hud #grow .ic{width:calc(var(--u)*22);height:calc(var(--u)*22);margin-right:calc(var(--u)*6);vertical-align:calc(var(--u)*-3)}#hud #grow .x{height:calc(var(--u)*5)}#hud #grow span{transition:opacity .4s}#hud #grow:not(.show) span:not(.x){opacity:0;width:0;overflow:hidden;margin:0}
@@ -50,7 +61,7 @@ body.left #dock{left:calc(var(--u)*40);transform:none}
 /* ---------- top of the screen ---------- */
 #hud #top{top:calc(var(--u)*26);font-family:var(--read)}#hud #clock{font:700 calc(var(--u)*38*var(--t))/1.1 var(--head);color:var(--pale)}#hud #kills{font:600 calc(var(--u)*24*var(--t))/1.2 var(--read);color:var(--sand)}body.story #kills{display:none}
 /* the streak has the top right corner to itself in a fight: what to do next has faded out by then, and what he picks up starts under it */
-#hud #streak{position:absolute;left:auto;right:calc(var(--u)*60);top:calc(var(--u)*192);min-height:0;text-align:right;font:700 calc(var(--u)*26*var(--t))/1 var(--read);color:var(--pale)}#streak b{display:block;font:800 calc(var(--u)*72)/.95 var(--head);color:#ffd27a}#streak.go{color:#ffd27a}#streak.go b{font-size:calc(var(--u)*56)}#streak .key{margin-right:calc(var(--u)*10)}#streak.pop b{animation:pp .16s ease-out}@keyframes pp{0%{transform:scale(1.28)}}
+#hud #streak{position:absolute;left:auto;right:calc(var(--u)*60);top:calc(var(--u)*192);min-height:0;text-align:right;font:700 calc(var(--u)*26*var(--t))/1 var(--read);color:var(--pale)}#streak b{display:block;font:700 calc(var(--u)*46)/.98 var(--head);color:#d9c39a}#streak.go{color:#e3c88f}#streak.go b{font-size:calc(var(--u)*40)}#streak .key{margin-right:calc(var(--u)*10)}#streak.pop b{animation:pp .16s ease-out}@keyframes pp{0%{transform:scale(1.07)}}
 #hud #quest{top:calc(var(--u)*40);max-width:calc(var(--u)*460*min(var(--t),1.25));padding:calc(var(--u)*10) calc(var(--u)*6) calc(var(--u)*12) calc(var(--u)*60);background:linear-gradient(270deg,#0a0705a8,#0a070500);font:600 calc(var(--u)*26*var(--t))/1.25 var(--read);color:#f3e8d0;transition:opacity .35s}#hud #quest b{font:700 calc(var(--u)*26*var(--t))/1.25 var(--head)}#hud.fight #quest{opacity:0}/* nor is he shown the way to somewhere else in a fight. A job in the fight itself (a horn, somebody to free) keeps its sign */#hud.fight #way:not(.job){opacity:0!important}
 #hud #foe{top:calc(var(--u)*46);width:calc(var(--u)*860);font:700 calc(var(--u)*34*var(--t))/1.2 var(--head)}#hud #foe .b{height:calc(var(--u)*18);outline:calc(var(--u)*1.5) solid #7b5a30;border:calc(var(--u)*2) solid #000}
 #hud #foe .chip{display:inline-flex;align-items:center;gap:calc(var(--u)*8);margin:calc(var(--u)*8) calc(var(--u)*6) 0;padding:calc(var(--u)*4) calc(var(--u)*14);background:#0a0705c8;border-radius:calc(var(--u)*4);font:700 calc(var(--u)*24*var(--t))/1.15 var(--read)}#foe .chip .ic{width:calc(var(--u)*22);height:calc(var(--u)*22)}#foe .chip.up{color:#ff9d8a}#foe .chip.down{color:#9fe8a4}
@@ -58,20 +69,20 @@ body.left #dock{left:calc(var(--u)*40);transform:none}
 /* ---------- what comes and goes ---------- */
 #hud #feed{top:33%;max-height:calc(var(--u)*600);overflow:hidden;font:700 calc(var(--u)*25*var(--t))/1.2 var(--read)}
 /* what is said, what is being taught and what he can use stand in one column over the slots, so they push each other up and never lie on top of each other or on the magic he has chosen */
-#hud #words{position:absolute;left:0;right:0;bottom:calc(var(--u)*(236 + 28*var(--t)));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*14)}#hud #words>*{position:relative;left:auto;bottom:auto;transform:none}
+#hud #words{position:absolute;left:0;right:0;bottom:calc(var(--u)*(96 + 10*var(--t)));display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*14)}#hud #words>*{position:relative;left:auto;bottom:auto;transform:none}/* it stops short of the plate in the corner while that is up */@media (min-aspect-ratio:3/2){body:not(.mid) #hud:not(.calm) #words>:not(.high){max-width:calc(100vw - var(--u)*1290)}}
 #hud #use,#hud #lesson{font:700 calc(var(--u)*28*var(--t))/1.2 var(--read);max-width:calc(var(--u)*1300)}#hud #lesson{font-size:calc(var(--u)*31*min(var(--t),1.4));white-space:normal}#hud #lesson .key{flex:none}#hud #lesson em{font-family:var(--read);font-size:calc(var(--u)*25*min(var(--t),1.4))}
 #hud #say{max-width:calc(var(--u)*1040*min(var(--t),1.25));font:600 calc(var(--u)*32*var(--t))/1.3 var(--read);text-wrap:balance}#cap{font:600 calc(var(--u)*32*var(--t))/1.3 var(--read)!important;text-wrap:balance}#hud #say b,#cap b{font-family:var(--read)!important;font-weight:700}
 /* what is said in a fight (hud.js decides): one line under whatever stands at the top, with no strip behind it, so his feet and the rings on the ground stay clear. The big words come lower still, at 184, or 210 under a bar */
 #hud #say.high{position:fixed;left:50%;top:calc(var(--u)*(36 + 76*var(--t)));transform:translateX(-50%);max-width:calc(var(--u)*1300*min(var(--t),1.25));padding:0;background:none;font-size:calc(var(--u)*30*min(var(--t),1.35));text-shadow:var(--line)}#hud #say.high b{display:inline;margin-right:.6em;font-size:1em;line-height:inherit}
 body.story #hud #say.high{top:calc(var(--u)*(34 + 44*var(--t)))}body.story #hud:has(#foe:not([hidden])) #say.high{top:calc(var(--u)*(80 + 41*var(--t)))}body.story #hud:has(#foe:not([hidden]) .chip) #say.high{top:calc(var(--u)*(94 + 69*var(--t)))}
-#hud #way{font:700 calc(var(--u)*24*var(--t))/1.1 var(--read)}#hud #way i{width:calc(var(--u)*15);height:calc(var(--u)*15);margin-bottom:calc(var(--u)*8)}
-#hud #toast{top:17%;font:600 calc(var(--u)*32*var(--t))/1.3 var(--read);color:#f0dcb4}#hud #toast b{display:block;font:800 calc(var(--u)*78*min(var(--t),1.25))/1.12 var(--head);text-wrap:balance}/* under the bar of a boss, when there is one */#hud:has(#foe:not([hidden])) #toast{top:calc(var(--u)*(150 + 60*var(--t)))}
+#hud #way{font:700 calc(var(--u)*24*var(--t))/1.1 var(--read)}#hud #way i{width:calc(var(--u)*11);height:calc(var(--u)*11);margin-bottom:calc(var(--u)*8)}
+#hud #toast{top:17%;font:600 calc(var(--u)*32*var(--t))/1.3 var(--read);color:#f0dcb4}#hud #toast b{display:block;font:700 calc(var(--u)*62*min(var(--t),1.25))/1.12 var(--head);text-wrap:balance}/* under the bar of a boss, when there is one */#hud:has(#foe:not([hidden])) #toast{top:calc(var(--u)*(150 + 60*var(--t)))}
 /* over a foe: what to press */
-#marks i{width:calc(var(--u)*18);height:calc(var(--u)*18)}#marks i.on{min-width:calc(var(--u)*48*var(--t));height:calc(var(--u)*48*var(--t));padding:0 calc(var(--u)*14);border-radius:calc(var(--u)*26*var(--t));font:700 calc(var(--u)*25*var(--t))/calc(var(--u)*43*var(--t)) var(--read);text-shadow:none}
-#marks i.ctr{border-width:calc(var(--u)*4);line-height:calc(var(--u)*40*var(--t));animation:ct .3s ease-out}/* scale, not transform: main.js puts the sign over the foe with transform, and an animation of that would start it in the corner of the screen */@keyframes ct{0%{scale:1.5}}
+#marks i{width:calc(var(--u)*11);height:calc(var(--u)*11)}#marks i.on{width:auto;min-width:calc(var(--u)*38*var(--t));height:calc(var(--u)*38*var(--t));padding:0 calc(var(--u)*11);border-radius:calc(var(--u)*4);font:700 calc(var(--u)*24*var(--t))/calc(var(--u)*35*var(--t)) var(--read);text-shadow:0 1px 2px #000}
+#marks i.ctr{border-width:calc(var(--u)*2);line-height:calc(var(--u)*33*var(--t));animation:ct .16s ease-out}/* only its light changes: moving or growing it would fight with main.js, which puts the sign over the foe with transform */@keyframes ct{0%{filter:brightness(1.9)}}
 /* the aim point: a small ring with a dot, only while he is casting or a foe is near */
-#ret{transition:opacity .25s}#hud.calm #ret{opacity:0}#ret i{border-radius:1px;background:#fff6df;opacity:.85}
-@media (prefers-reduced-motion:reduce){.slot.flash,#streak.pop b,#marks i.ctr,#life.hurt{animation:none}}
+#ret{transition:opacity .25s}#hud.calm #ret{opacity:0}#ret i{border-radius:1px;background:#e6dcc4;opacity:.5}
+@media (prefers-reduced-motion:reduce){.slot.flash,#streak.pop b,#marks i.ctr,#life.hurt,#life.hurt>.bar{animation:none}}
 /* ---------- the gear page: the bag on the left, the two pieces beside each other in the middle, and Jakey himself on the right ---------- */
 #book{font-family:"Alegreya Sans","Segoe UI",sans-serif}
 #book .tabs button,#book h1,#book h2,#book .grp{font-family:Cinzel,Georgia,serif}

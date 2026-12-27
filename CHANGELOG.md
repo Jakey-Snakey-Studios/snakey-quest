@@ -1,5 +1,33 @@
 # Changelog
 
+## 0.4.0 Weight And Steel (26 Dec 2026, test page only: /snakey-quest/next/)
+Movement
+- Jakey moves as one body: guard, walk, run and strikes come from one swordsman's recordings, his feet stay planted, and every move flows into the next.
+- New start, stop and turn. He watches the nearest enemy and shifts his weight on guard.
+- Dodging into an enemy is now a roll round it. The leap over it is gone.
+- Enemies no longer jump between poses. Their feet hold the ground, blows land when the weapon does, and bodies go limp and settle as they fall.
+- Fallen enemies can be cut on the ground, and an enemy struck while getting up goes back down.
+
+Kills
+- Every kill was made again as one scene for both fighters, on the same clock, from the first cut to the body on the ground.
+- Kills from the front, the sides, behind and on the ground. Giants and bosses are cut at the knee, kneel, and take the blade.
+
+The Snake
+- She coils, draws back, holds and strikes. Her body follows her head, and her jaws close on the enemy she picked.
+- She breaks through the ground in dust and torn paving.
+
+Sound
+- No music.
+- Every blow, voice, step and spell is new, cut from recordings, placed left and right, with an echo that fits each place.
+
+Picture
+- Soldiers of the fallen carry dark, battered shields, and the Queen throws tangles of silk.
+- Worn, darker armour and hides, soft shadows where things meet, a glow on fire and magic only, and a colour mood for each place.
+- Blood, sparks and dust were made again: blood leaves on the side the blade does, and sparks come only from steel, armour and stone.
+- The crypt is real stone. The bright rings and button badges are now small, worn marks.
+- Quieter play screen, set in the lower left.
+- The camera swings round enemies that hide Jakey, for giants and bosses too.
+
 ## 0.3.1 Steel And Silence (26 Dec 2026, test page only: /snakey-quest/next/)
 - All music is off, including the short prize tune and the Music row in Settings. The sounds of each place, the fighting and the voices stay.
 

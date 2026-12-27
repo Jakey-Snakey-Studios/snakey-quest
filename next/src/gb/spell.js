@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import { createFx } from '../../lib/jss-fx.js';
 import { field, rayWorld } from './arena.js';
+import { LOOK as FILMED } from './see.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a), a0 = V(), a1 = V(), a2 = V(), a3 = V(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S1 = V(), HIDE = new THREE.Matrix4().makeScale(0, 0, 0);
 const rgb = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 /* core, body and smoke colour of each. Gold means an execution is ready and green is the Cobra's: no spell uses either.
@@ -115,7 +116,7 @@ export function coat(m, kind) {
     s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
  vec3 cP = vRest * uCoatS; float cA = cN(cP) * .6 + cN(cP * 2.7) * .4;
  ` + (ice ? 'float cX = vIce + (cA - .5) * .34, cV = smoothstep(0., .09, cX); diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb * vec3(.45, .75, 1.), mix(vec3(.10, .27, .46), vec3(.38, .62, .78), smoothstep(.4, .7, cA)), .72), cV);' : 'diffuseColor.rgb *= mix(.16, .55, smoothstep(.4, .7, cA));'))
-      .replace('#include <opaque_fragment>', (ice ? 'float cF = pow(1. - saturate(dot(normalize(vViewPosition), normal)), 2.6); outgoingLight += vec3(.10, .40, .85) * (cF * .75 + smoothstep(.6, .66, cA) * .12) * cV + vec3(.12, .7, 1.5) * exp(-cX * cX * 260.) * step(vIce, 5.);' : 'float cG = smoothstep(.055, 0., abs(cA - .47)) * smoothstep(.25, .7, cN(vRest * 2.2 + vec3(0., -uCoat * .5, 0.))) * (.8 + .2 * sin(uCoat * 7. + vRest.y * 5.)); outgoingLight += vec3(1.15, .3, .045) * cG;') + '\n#include <opaque_fragment>').replace('uniform float uCoat;', `uniform float uCoat; const float uCoatS = ${(size).toFixed(1)};`);
+      .replace('#include <opaque_fragment>', (ice ? 'float cF = pow(1. - saturate(dot(normalize(vViewPosition), normal)), 2.6); outgoingLight += vec3(.10, .40, .85) * (cF * .75 + smoothstep(.6, .66, cA) * .12) * cV + vec3(.12, .7, 1.5) * exp(-cX * cX * 260.) * step(vIce, 5.);' : (FILMED ? 'float cG = .55 * smoothstep(.024, 0., abs(cA - .47)) * smoothstep(.4, .75,' : 'float cG = smoothstep(.055, 0., abs(cA - .47)) * smoothstep(.25, .7,') + ' cN(vRest * 2.2 + vec3(0., -uCoat * .5, 0.))) * (.8 + .2 * sin(uCoat * 7. + vRest.y * 5.)); outgoingLight += vec3(1.15, .3, .045) * cG;') + '\n#include <opaque_fragment>').replace('uniform float uCoat;', `uniform float uCoat; const float uCoatS = ${(size).toFixed(1)};`);
   }; g.customProgramCacheKey = () => key + 'coat' + kind; COATS.set(k, g); return g;
 }
 
