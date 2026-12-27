@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0 Solid Ground (test page, 27 Dec 2026)
+Shadows
+- Softer and lighter, with no hard edge that ends in the middle of the road. Boots, bodies, trees and stones sit in a soft contact shadow.
+
+Ground And Terrain
+- New ground everywhere: roads with wheel ruts that run into the grass, leaf litter on the forest banks, soft snow and bare rock in the pass.
+- The torn rock faces, the red clay mounds and the ferns on snow walls are gone.
+- The repeated floating log is gone. Trunks and stumps come in several shapes and lie in the ground. Trees on slopes are rooted.
+- Real mountains and woods in the distance, by day and by night.
+
+Places
+- Town square: laid cobbles, a flagstone ring round the fire, a flagged road, goods at the doors and a keep over the north wall.
+- Crypt: warm stone, and rooms of their own for the bones, the stores, the nest and the throne.
+- The windmill has its boards. The shrine statues are bronze.
+
+The fight itself is unchanged.
+
 ## 0.4.0 Weight And Steel (live 26 Dec 2026, on Jacob's word)
 Movement
 - Jakey moves as one body: guard, walk, run and strikes come from one swordsman's recordings, his feet stay planted, and every move flows into the next.

@@ -6,7 +6,8 @@
 - [x] Crypt, final boss and ending (0.2.0)
 - [x] Movement, kills, the snake, sounds and the picture rebuilt (0.4.0)
 - [x] All music off (0.2.2)
-- [ ] Speed test of 0.4.0 at 1920x1080 on the PC (not measured yet)
+- [ ] Speed of 0.5.0 at 1920x1080 on the PC: forest and crypt still to measure (town, village and pass done)
+- [ ] Terrain, part two: roadsides and living grass, camp floors, the village square, the Old Bridge and the ruins
 - [ ] Watch the mountain pass and the bosses of 0.4.0 on film
 - [x] Go live with 0.4.0 (26 Dec 2026)
 - [x] Finishers lined up, more moves, new magic, new interface (0.3.0, test page)
