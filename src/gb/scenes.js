@@ -161,13 +161,13 @@ export class Scenes {
   fireside() {
     const { P, CH, C, cn } = this, S = HERO.S, W = LINES.CHAPTER?.fire || [], n = this.saved; S.flags.saw_fire = 1; HERO.save(); let up = 0, shown = false;
     const lens = { x: 18.4, z: 7.1 }, away = dir(lens, REST); let at = { x: 12.2, z: 10.2 }; find: for (const r of [2.7, 3.2, 2.3]) for (const w of [0, .3, -.3, .6, -.6, .9, -.9]) { const a = away + w, x = REST.x + Math.sin(a) * r, z = REST.z + Math.cos(a) * r; if (pathOpen(x, z, x, z, .8) && openLine(REST.x, REST.z, x, z, .7)) { at = { x, z }; break find; } }
-    const mx = (at.x + REST.x) / 2, mz = (at.z + REST.z) / 2, rest = () => { this.walk = null; this.mark = at; P.pos.set(REST.x, 0, REST.z); P.sw = null; }, her = () => { C.g.position.set(at.x, -3.1 * (1 - up) ** 2, at.z); };
+    const mx = (at.x + REST.x) / 2, mz = (at.z + REST.z) / 2, rest = () => { this.walk = null; this.mark = at; P.pos.set(REST.x, 0, REST.z); P.sw = null; }, /* she comes up head first, and looks at him */ her = dt => { if (shown > 1) C.show(at.x, at.z, dir(at, REST), 1 - (1 - up) ** 2, dt); };
     const side = () => { for (const r of [5.8, 5, 4.2]) for (const w of [90, -90, 65, -65, 115, -115]) { const a = away + w * D, x = mx + Math.sin(a) * r, z = mz + Math.cos(a) * r; if (cn.clear(REST, V1.set(x, 1.5, z)) && cn.clear(at, V1)) return { from: [x, 1.5, z], to: [x - Math.sin(a) * .4, 1.65, z - Math.cos(a) * .4], look: [mx, 2.2, mz], look2: [(mx + at.x) / 2, 2.75, (mz + at.z) / 2] }; } return null; };
     cn.roll([
       { from: [18.4, 1.2, 7.1], to: [18.2, 1.25, 7], look: [REST.x, 1.15, REST.z], fov: 42, secs: 2.6, set: () => { shown = true; C.clear(); C.grow(Math.max(0, n - 1)); this.blade(false); P.pos.set(11.6, 0, 10.6); P.sw = null; P.yaw = P.aim = dir(P.pos, REST); this.walk = [REST.x, REST.z, 1.55]; this.mark = FIRE; } },
-      { from: [18.4, 1.3, 7.1], to: [18.2, 1.45, 7.05], look: [mx, 1.3, mz], look2: [mx, 1.75, mz], fov: 46, secs: 3.6, whole: true, line: W[0], sound: ['hiss', .35, { rate: .75 }], set: () => { rest(); up = 0; C.g.rotation.y = dir(at, REST); C.g.children[0].position.z = 0; her(); C.g.visible = C.hole.visible = true; C.hole.position.set(at.x, .02, at.z); C.hole.material.opacity = 1; C.go('sway', 0); C.mix.update(0); }, live: dt => { up = Math.min(1, up + dt / 1.5); her(); } },
-      { view: side, open: true, fov: 44, secs: 4, whole: true, line: W[1], set: () => { rest(); up = 1; her(); }, live: (dt, q) => C.grow(Math.max(0, n - 1) + clamp((q.t - .3) / 1.6, 0, 1) * Math.min(1, n)) },
-    ], { name: 'fire', yaw: WARM, cut: true, tick: (dt, q) => { this.tick(dt, q); C.mix.update(dt); }, over: () => { this.walk = this.mark = null; this.blade(true); if (shown) C.clear(); C.grow(n); }, done: () => { if (!shown) return; P.pos.set(REST.x, 0, REST.z); P.vel.set(0, 0, 0); P.yaw = P.aim = WARM; P.root.rotation.y = WARM; CH.reset(REST.x, REST.z, WARM); } });
+      { from: [18.4, 1.3, 7.1], to: [18.2, 1.45, 7.05], look: [mx, 1.3, mz], look2: [mx, 1.75, mz], fov: 46, secs: 3.6, whole: true, line: W[0], sound: ['hiss', .35, { rate: .75 }], set: () => { rest(); up = 0; shown = 2; her(0); }, live: dt => { up = Math.min(1, up + dt / 1.5); } },
+      { view: side, open: true, fov: 44, secs: 4, whole: true, line: W[1], set: () => { rest(); up = 1; shown = 2; }, live: (dt, q) => C.grow(Math.max(0, n - 1) + clamp((q.t - .3) / 1.6, 0, 1) * Math.min(1, n)) },
+    ], { name: 'fire', yaw: WARM, cut: true, tick: (dt, q) => { this.tick(dt, q); her(dt); }, over: () => { this.walk = this.mark = null; this.blade(true); if (shown) C.clear(); C.grow(n); }, done: () => { if (!shown) return; P.pos.set(REST.x, 0, REST.z); P.vel.set(0, 0, 0); P.yaw = P.aim = WARM; P.root.rotation.y = WARM; CH.reset(REST.x, REST.z, WARM); } });
   }
   /* ---------- a captive is freed ---------- */
   /* he steps in, the other one gets up in his own time and turns to him, and only then the page opens. then: opens it */
@@ -195,14 +195,14 @@ export class Scenes {
       /* over the flames, as he comes to the fire */
       { from: [18.4, 1.2, 7.1], to: [18.2, 1.25, 7], look: [REST.x, 1.15, REST.z], fov: 42, secs: 4.4, line: S.flags.free_sage ? E.fire : E.fireAlone, set: () => { fresh(); walk(11.6, 10.6, REST.x, REST.z, 1.55); this.mark = FIRE; } },
       /* from above: her shadow comes over the stones and settles round him */
-      { from: [17.6, 4.9, 12.3], to: [17.2, 4.6, 12], look: [14.4, .3, 9.2], fov: 46, secs: 6.2, whole: true, line: S.choice?.stone === 'snake' ? E.humming : E.settle, set: () => { fresh(); place(REST.x, REST.z, WARM); this.up = 0; this.shade(true); }, live: dt => { this.up = Math.min(1, this.up + dt / 3); C.g.position.y = -3.1 * (1 - this.up) ** 2; } },
+      { from: [17.6, 4.9, 12.3], to: [17.2, 4.6, 12], look: [14.4, .3, 9.2], fov: 46, secs: 6.2, whole: true, line: S.choice?.stone === 'snake' ? E.humming : E.settle, set: () => { fresh(); place(REST.x, REST.z, WARM); this.up = 0; this.shade(true); }, live: dt => { this.up = Math.min(1, this.up + dt / 3); } },
       /* something far away answers her, and he turns his head */
       { from: [15.3, 1.05, 6.9], to: [15.25, 1.05, 6.95], look: [REST.x, 1.25, REST.z], fov: 38, secs: 2.8, sound: ['hiss', .16, { rate: .5, vary: 0, pan: -.5, delay: .7 }], set: () => place(REST.x, REST.z, WARM), live: (dt, q) => { if (q.t > 1.6) P.aim = Math.PI; } },
       { from: [15.25, 1.05, 6.95], to: [15.15, 1.08, 7.1], look: [REST.x, 1.25, REST.z], fov: 38, secs: 3, line: E.answer },
       /* and the whole town in the morning */
       { open: true, from: [1.5, 9.5, -7.5], to: [-1.5, 12.5, -10.5], look: [15, .5, 9.5], look2: [13, 1, 7.5], fov: 44, secs: 5.4, set: () => { place(REST.x, REST.z, WARM); } },
     ];
-    cn.roll(list, { name: 'home', yaw: WARM, cut: true, hush: true, song: 'ending', tick: (dt, q) => { this.tick(dt, q); if (this.dark) { C.mix.update(dt); C.g.updateMatrixWorld(true); } }, over: () => this.clear(), done: () => { /* not shown at all: nothing was borrowed */ this.homing = false; place(REST.x, REST.z, WARM); P.vel.set(0, 0, 0); P.root.rotation.y = WARM; CH.reset(REST.x, REST.z, WARM); Q.homecoming(); this.credits?.(); } });
+    cn.roll(list, { name: 'home', yaw: WARM, cut: true, hush: true, song: 'ending', tick: (dt, q) => { this.tick(dt, q); if (this.dark) C.show(SHE.x, SHE.z, dir(SHE, REST), 1 - (1 - this.up) ** 2, dt, false); }, over: () => this.clear(), done: () => { /* not shown at all: nothing was borrowed */ this.homing = false; place(REST.x, REST.z, WARM); P.vel.set(0, 0, 0); P.root.rotation.y = WARM; CH.reset(REST.x, REST.z, WARM); Q.homecoming(); this.credits?.(); } });
   }
   /* he goes by in front of somebody who stands at his own place: from where to where, and a spot for the lens that sees them both. Null: no room for it */
   pass(p) {
@@ -218,7 +218,7 @@ export class Scenes {
   leave() { if (this.guest) this.guest.g.visible = false; this.guest = null; }
   /* her shadow and nothing else of her: the snake herself stands up the sun from him, and only the light can see her */
   shade(on) {
-    const { C } = this; if (on === !!this.dark || !C.mats) return; if (on) { C.clear(); this.dark = C.mats.map(m => [m, m.colorWrite, m.depthWrite]); for (const m of C.mats) m.colorWrite = m.depthWrite = false; C.g.position.set(SHE.x, -3.1, SHE.z); C.g.rotation.y = dir(SHE, REST); C.g.children[0].position.z = 0; C.g.visible = true; C.go('sway', 0); C.mix.update(0); }
+    const { C } = this; if (on === !!this.dark || !C.mats) return; if (on) { C.clear(); this.dark = C.mats.map(m => [m, m.colorWrite, m.depthWrite]); for (const m of C.mats) m.colorWrite = m.depthWrite = false; C.show(SHE.x, SHE.z, dir(SHE, REST), 0, 0, false); }
     else { for (const [m, c, d] of this.dark) { m.colorWrite = c; m.depthWrite = d; } this.dark = null; C.clear(); }
   }
 }

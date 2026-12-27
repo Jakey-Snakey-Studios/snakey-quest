@@ -4,11 +4,11 @@
 - [x] Loot, gear and growth (0.2.0)
 - [x] Ruined village and the first bosses (0.2.0)
 - [x] Crypt, final boss and ending (0.2.0)
-- [x] Movement, kills, the snake, sounds and the picture rebuilt (0.4.0, test page)
-- [x] All music off (0.2.2 live, 0.4.0 test page)
+- [x] Movement, kills, the snake, sounds and the picture rebuilt (0.4.0)
+- [x] All music off (0.2.2)
 - [ ] Speed test of 0.4.0 at 1920x1080 on the PC (not measured yet)
 - [ ] Watch the mountain pass and the bosses of 0.4.0 on film
-- [ ] Go live with 0.4.0 after the PC playtest
+- [x] Go live with 0.4.0 (26 Dec 2026)
 - [x] Finishers lined up, more moves, new magic, new interface (0.3.0, test page)
 - [x] New enemy attacks and habits (0.3.0, test page)
 - [x] Story lines are lost with Story Camera off (0.3.0, test page)

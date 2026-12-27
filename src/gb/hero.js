@@ -10,24 +10,24 @@ export const ST = { ...BASE };
 
 /* three branches of six. Each skill opens once the one above it has a point. per = what one point adds */
 export const SKILLS = [
-  { id: 'edge', br: 'Sword', name: 'Keen Edge', max: 3, text: 'The sword hits 8% harder for each point.', per: { sword: .08 } },
-  { id: 'price', br: 'Sword', name: 'Blood Price', max: 2, text: 'Each execution gives back 6 more health for each point.', per: { finHeal: 6 } },
-  { id: 'read', br: 'Sword', name: 'Read The Blow', max: 2, text: 'More time to counter. The second counter in a row throws everyone it hits, and further with two points.', per: { counterWin: .06, toss: 1 } },
-  { id: 'flow', br: 'Sword', name: 'Unbroken', max: 2, text: 'Execute anyone after two fewer blows in a row for each point.', per: { chain: 2 } },
-  { id: 'crit', br: 'Sword', name: 'Find The Gap', max: 3, text: 'The lunge reaches further, passes one more foe and hits 30% harder for each point. So does a dodge strike.', per: { gap: 1 } },
-  { id: 'dread', br: 'Sword', name: 'Dread', max: 1, text: 'An execution leaves the nearest small foe dazed, ready for the next one.', per: { spread: 1 } },
-  { id: 'bolt', br: 'Magic', name: 'Bright Bolts', max: 3, text: 'Every third bolt splits into three. The two at the sides hit harder for each point.', per: { split: 1 } },
-  { id: 'well', br: 'Magic', name: 'Deep Well', max: 3, text: 'Carry 15 more magic for each point.', per: { mana: 15 } },
-  { id: 'wide', br: 'Magic', name: 'Wide Explosion', max: 2, text: 'The explosion reaches 12% further and hits 25% harder for each point.', per: { boomR: .12, boom: .25 } },
-  { id: 'thrift', br: 'Magic', name: 'Thrift', max: 2, text: 'The explosion costs 6 less magic for each point.', per: { boomCost: 6 } },
-  { id: 'jump', br: 'Magic', name: 'Forked Bolt', max: 2, text: 'A bolt jumps on to one more foe for each point.', per: { jump: 1 } },
-  { id: 'frost', br: 'Magic', name: 'Frost Ring', max: 1, text: 'The explosion also freezes everyone it throws. They rise slow and weak.', per: { chill: 1 } },
-  { id: 'storm', br: 'Cobra', name: 'Gathering Storm', max: 3, text: 'A dodge at the last moment adds to the storm bar, and adds more for each point.', per: { late: 1 } },
-  { id: 'scale', br: 'Cobra', name: 'Scaled Skin', max: 3, text: 'After an execution, the next blow that lands on Jakey hurts 30% less for each point.', per: { ward: .3 } },
-  { id: 'fang', br: 'Cobra', name: 'Venom Fang', max: 2, text: 'The cobra’s bite leaves two marks, or three with two points. Heavy strikes and counters spend them.', per: { brand: 1 } },
-  { id: 'long', br: 'Cobra', name: 'Long Call', max: 2, text: 'The cobra stays 3 seconds longer for each point.', per: { cobraT: 3 } },
-  { id: 'coil', br: 'Cobra', name: 'Coiled', max: 2, text: 'Dodge again sooner.', per: { dodge: .1 } },
-  { id: 'shed', br: 'Cobra', name: 'Shed Skin', max: 1, text: 'Once in every fight, a blow that would end Jakey leaves him on his feet instead.', per: { shed: 1 } },
+  { id: 'edge', br: 'Sword', name: 'Keen Edge', max: 3, text: '+8% sword damage per rank.', per: { sword: .08 } },
+  { id: 'price', br: 'Sword', name: 'Blood Price', max: 2, text: 'Executions restore 6 more health per rank.', per: { finHeal: 6 } },
+  { id: 'read', br: 'Sword', name: 'Read The Blow', max: 2, text: '0.06 more seconds to counter per rank. A second counter in a row throws everyone it hits, further at rank 2.', per: { counterWin: .06, toss: 1 } },
+  { id: 'flow', br: 'Sword', name: 'Unbroken', max: 2, text: 'Execute Anyone needs 2 fewer streak hits per rank.', per: { chain: 2 } },
+  { id: 'crit', br: 'Sword', name: 'Find The Gap', max: 3, text: 'Lunge and dodge strike: +30% damage, one more foe hit and a longer reach per rank.', per: { gap: 1 } },
+  { id: 'dread', br: 'Sword', name: 'Dread', max: 1, text: 'An execution dazes the nearest small foe, ready for the next one.', per: { spread: 1 } },
+  { id: 'bolt', br: 'Magic', name: 'Bright Bolts', max: 3, text: 'Every third bolt throws two more, at 35, 45, then 55% strength. Lightning instead jumps once more per rank.', per: { split: 1 } },
+  { id: 'well', br: 'Magic', name: 'Deep Well', max: 3, text: '+15 magic per rank.', per: { mana: 15 } },
+  { id: 'wide', br: 'Magic', name: 'Wide Explosion', max: 2, text: 'Explosion: +12% reach and +25% damage per rank.', per: { boomR: .12, boom: .25 } },
+  { id: 'thrift', br: 'Magic', name: 'Thrift', max: 2, text: 'The explosion costs 6 less magic per rank.', per: { boomCost: 6 } },
+  { id: 'jump', br: 'Magic', name: 'Forked Bolt', max: 2, text: 'Bolts jump to one more foe per rank.', per: { jump: 1 } },
+  { id: 'frost', br: 'Magic', name: 'Deep Cold', max: 1, text: 'Frozen foes stay frozen 0.8 seconds longer, and every explosion chills.', per: { chill: 1 } },
+  { id: 'storm', br: 'Cobra', name: 'Gathering Storm', max: 3, text: 'A last-moment dodge fills 5% of the Cobra ring per rank.', per: { late: 1 } },
+  { id: 'scale', br: 'Cobra', name: 'Scaled Skin', max: 3, text: 'After an execution, the next hit on you does 30% less damage per rank.', per: { ward: .3 } },
+  { id: 'fang', br: 'Cobra', name: 'Venom Fang', max: 2, text: 'The Cobra’s bite leaves 2 marks, or 3 at rank 2. Heavy strikes and counters burst them.', per: { brand: 1 } },
+  { id: 'long', br: 'Cobra', name: 'Long Call', max: 2, text: 'The Cobra stays 3 seconds longer per rank.', per: { cobraT: 3 } },
+  { id: 'coil', br: 'Cobra', name: 'Coiled', max: 2, text: 'Dodge recovers 0.1 seconds faster per rank.', per: { dodge: .1 } },
+  { id: 'shed', br: 'Cobra', name: 'Shed Skin', max: 1, text: 'Once per fight, survive a killing blow with 30% health.', per: { shed: 1 } },
 ];
 export const BRANCHES = ['Sword', 'Magic', 'Cobra'], MAXLV = 20;
 /* these six did something else before version 2 of the skills: a save from then gets its points in them back, once */
@@ -35,17 +35,17 @@ const NEW_MEANING = ['read', 'crit', 'bolt', 'storm', 'scale', 'fang'];
 /* one power from each boss, kept in S.gifts: 1 = has it, 2 = has also been shown how to use it. quest: the one that is done once that boss is dead (the Queen has none of her own, only her camp). What they do is in magic.js (Powers) */
 export const GIFTS = [
   { id: 'skin', kind: 'king', quest: 'king', from: 'The Ruin King', name: 'False Skin', text: 'Dodge at the last moment and a skin stays behind. Foes attack it for 2 seconds.' },
-  { id: 'grave', kind: 'gravelord', quest: 'vboss', from: 'The Gravelord', name: 'Grave Call', text: 'After an execution, a cobra comes up and bites the next foe.' },
+  { id: 'grave', kind: 'gravelord', quest: 'vboss', from: 'The Gravelord', name: 'Grave Call', text: 'After an execution, the Cobra comes up and bites the next foe.' },
   { id: 'wave', kind: 'golem', quest: 'pboss', from: 'The Bridge Keeper', name: 'Stone Coil', text: 'Hold guard for a second, then let go. The ground breaks for 4 metres ahead.' },
-  { id: 'lash', kind: 'queen', camp: 'The Nest', quest: 'ccamps', from: 'The Queen Of The Nest', name: 'Lash', text: 'With half a storm bar, the cobra button pulls one foe to Jakey. A full bar still calls her.' },
+  { id: 'lash', kind: 'queen', camp: 'The Nest', quest: 'ccamps', from: 'The Queen Of The Nest', name: 'Lash', text: 'With half a Cobra ring, the Cobra button pulls one foe to you. A full ring still calls her.' },
 ];
 /* the boss of this kind is dead: the power, when it is a new one */
 export function give(kind) { const g = GIFTS.find(q => q.kind === kind); if (!g || S.gifts?.[g.id]) return null; (S.gifts ||= {})[g.id] = 1; return g; }
-/* the four of them in a row, for the top of the skill page */
-export const giftText = (s = S) => `<span style="display:grid;grid-template-columns:repeat(4,1fr);gap:calc(var(--u)*30);width:min(calc(var(--u)*1560),94vw);font-size:calc(var(--u)*21);line-height:1.35">${GIFTS.map(g => s.gifts?.[g.id] ? `<span><b style="color:#ffd98a">${g.name}</b><br>${g.text}</span>` : `<span style="opacity:.6"><b>Locked</b><br>Beat ${g.from}</span>`).join('')}</span>`;
-export const EL = { fire: ['Fire', 'Sets foes burning', 'fire', 0xff7a2c], frost: ['Frost', 'Slows and weakens foes', 'snowflake-1', 0x8fd0ff], storm: ['Storm', 'Lightning jumps to a second foe', 'lightning-storm', 0xb48cff], blood: ['Blood', 'Gives back a little health with each blow', 'blood', 0xff4a4a] };
+/* the four of them in a row, for the top of the skill page: the name, and who has it. What each one does is on the Moves page, once he has it */
+export const giftText = (s = S) => `<span class="gifts"><em>Boss Powers</em>${GIFTS.map(g => { const on = s.gifts?.[g.id]; return `<span class="${on ? 'on' : ''}"><b>${g.name}</b>${on ? 'See Moves' : `Beat ${g.from}`}</span>`; }).join('')}</span>`;
+export const EL = { fire: ['Fire', 'Sets foes burning', 'fire', 0xff7a2c], frost: ['Frost', 'Slows foes down', 'snowflake-1', 0x8fd0ff], storm: ['Lightning', 'Jumps to a second foe', 'lightning-storm', 0xb48cff], blood: ['Blood', 'Gives back a little health with each blow', 'blood', 0xff4a4a] };
 /* what a better piece can carry: [stat, lowest, highest, how it reads] */
-const AFFIX = { crit: [.03, .08, v => `${pc(v)} double-damage blows`], bolt: [.06, .16, v => `Bolts ${pc(v)} harder`], boom: [.1, .25, v => `Explosion ${pc(v)} harder`], storm: [.08, .18, v => `Storm fills ${pc(v)} faster`], gold: [.12, .35, v => `${pc(v)} more gold`], xp: [.06, .15, v => `${pc(v)} more experience`], regen: [.1, .3, v => `Magic returns ${pc(v)} faster`], finHeal: [2, 6, v => `Executions heal ${Math.round(v)} more`], take: [-.06, -.02, v => `${pc(-v)} less damage taken`], mana: [8, 22, v => `${Math.round(v)} more magic`] };
+const AFFIX = { crit: [.03, .08, v => `+${pc(v)} critical chance (double damage)`], bolt: [.06, .16, v => `+${pc(v)} bolt damage`], boom: [.1, .25, v => `+${pc(v)} explosion damage`], storm: [.08, .18, v => `Cobra ring fills ${pc(v)} faster`], gold: [.12, .35, v => `+${pc(v)} gold found`], xp: [.06, .15, v => `+${pc(v)} experience`], regen: [.1, .3, v => `+${pc(v)} magic regeneration`], finHeal: [2, 6, v => `Executions heal ${Math.round(v)} more`], take: [-.06, -.02, v => `${pc(-v)} less damage taken`], mana: [8, 22, v => `${Math.round(v)} more magic`] };
 const pc = v => Math.round(v * 100) + '%', ON = { sword: ['crit', 'storm', 'finHeal', 'xp'], armour: ['take', 'finHeal', 'regen', 'gold'], charm: Object.keys(AFFIX) };
 const NAMES = { sword: { '': ['Guard Sword', 'Longsword', 'Damascus Blade', "Champion's Blade"], fire: ['', 'Ember Blade', 'Furnace Blade', 'Dragonfire'], frost: ['', 'Rime Blade', 'Winter Blade', 'The Long Night'], storm: ['', 'Spark Blade', 'Thunder Blade', 'Stormcaller'], blood: ['', 'Thorn Blade', 'Leech Blade', 'The Red Debt'] }, armour: ['Guard Plate', 'Tempered Plate', 'Knight Plate', "King's Plate"], charm: ['Copper Charm', 'Silver Charm', 'Moonstone Charm', 'Snake Eye Charm'] };
 export const ICON = { sword: 'broadsword', armour: 'breastplate', charm: 'gem-pendant' };
@@ -97,21 +97,27 @@ export function roll(luck = 0) { const r = Math.random(), g = luck >= 3 ? (r < .
 export const power = it => { const l = it.lv + it.up * 1.5, k = 1 + it.g * .25; return it.slot === 'armour' ? Math.round((l - 1) * 5 * k + it.g * 6) : (l - 1) * .045 * k + it.g * .05; };
 /* better than what he wears: stronger, or just as strong with a finer make */
 export const better = it => { const on = S.gear[it.slot]; if (!on) return true; if (on === it) return false; const d = power(it) - power(on), e = it.slot === 'armour' ? .5 : .004; return d > e || (d > -e && it.g > on.g); };
+/* a piece as it will be once he wears it: the ones that grow with him catch up at that moment. A copy, so looking changes nothing */
+export const worn = it => it?.grow && it.lv < S.lv + 1 ? { ...it, lv: S.lv + 1 } : it;
+/* a piece after one more time under the hammer, also as a copy */
+export const improved = it => { const q = { ...it, up: it.up + 1, st: { ...it.st } }; if (it.slot === 'charm') for (const k in q.st) q.st[k] = +(q.st[k] * 1.12).toFixed(3); return q; };
+/* what ST would be with this piece on. Everything is put back before anybody can see it */
+export function tryOn(it) { const old = S.gear[it.slot]; S.gear[it.slot] = worn(it); sum(); const r = { ...ST }; S.gear[it.slot] = old; sum(); return r; }
 export const worth = it => Math.round((12 + it.lv * 5) * (1 + it.g * 1.3) + it.up * 15), upCost = it => Math.round((30 + it.lv * 12) * (1 + it.up * .7) * (1 + it.g * .35)), MAXUP = 5;
 export const lines = it => [it.slot === 'sword' ? `Sword damage +${pc(power(it))}` : it.slot === 'armour' ? `Health +${power(it)}` : `Bolts and explosion +${pc(power(it))}`, it.el ? `${EL[it.el][0]}: ${EL[it.el][1].toLowerCase()}` : '', ...Object.entries(it.st).map(([k, v]) => AFFIX[k][2](v)), trait(it)?.[1], it.grow ? 'Grows with you while you wear it' : ''].filter(Boolean);
 /* a named Legendary piece has one rule that changes how he fights, told by its name, so pieces in old saves have theirs too. [what gear.js calls it, the words on the piece]. One slot, one piece, one rule */
 const TRAIT = {
   Dragonfire: ['line', 'A heavy strike leaves a line of fire on the ground'],
-  'The Long Night': ['ice', 'A heavy strike freezes a foe, or shatters a frozen one and cuts everyone near it'],
+  'The Long Night': ['ice', 'A heavy strike chills a foe. A heavy strike on a chilled foe cuts everyone near it'],
   Stormcaller: ['spark', 'A counter throws a spark at the next foe'],
-  'The Red Debt': ['debt', 'Below half health, every blow of the sword gives some back'],
+  'The Red Debt': ['debt', `Below half health, every blow of the sword gives back ${NUM.RULE.debt.heal} health`],
   "Champion's Blade": ['next', 'After an execution, the next strike hits twice as hard'],
   [NAMED.c10]: ['bow', 'An execution throws the small foes close by off their feet'],
   "King's Plate": ['first', 'The first swing that would land in each fight is thrown back'],
   [NAMED.c11]: ['spite', 'A small foe that lands a blow is thrown off its feet'],
   [NAMED.coat]: ['warm', 'Between fights, health slowly comes back'],
-  'Snake Eye Charm': ['drink', 'A potion also fills a third of the storm bar'],
-  [NAMED.c12]: ['fang', 'Each bite of the cobra gives back a little health'],
+  'Snake Eye Charm': ['drink', 'A potion also fills a third of the Cobra ring'],
+  [NAMED.c12]: ['fang', `Each bite of the Cobra gives back ${NUM.RULE.fang.heal} health`],
   [NAMED.reader]: ['look', 'When a bolt puts a foe down, a spark jumps to the next one'],
 };
 export const trait = it => it?.g === 3 && TRAIT[it.name] || null;
@@ -127,7 +133,7 @@ export const moveCost = from => Math.round(workCost(from) * NUM.MOVE), canMove =
 function regrow(it, n) { if (it.slot !== 'charm' || !n) return; for (const k in it.st) { const v = it.st[k], w = v * GROW ** n, a = AFFIX[k], least = !a ? 0 : k === 'take' ? a[1] : a[0]; it.st[k] = +(n > 0 ? w : k === 'take' ? Math.max(v, Math.min(w, least)) : Math.min(v, Math.max(w, least))).toFixed(3); } }
 export function moveWork(from, to) { if (!canMove(from, to) || !pay(moveCost(from))) return false; const n = from.up - to.up; to.up += n; from.up -= n; regrow(to, n); regrow(from, -n); sum(); return true; }
 /* the page of it: every piece in the bag with more work on it than the one he wears. text: how a piece is described. done: after a move, for the sound and the save */
-export const workRows = (text, done) => S.bag.filter(it => canMove(it, S.gear[it.slot])).map(it => { const on = S.gear[it.slot], c = moveCost(it); return { name: title(it), icon: ICON[it.slot], tint: GCOL[it.g], right: c + ' Gold', off: S.gold < c, act: 'Move', detail: `${text(it)}<br><br><i>The +${it.up} goes to:</i> ${on.name}${on.up ? `, and its +${on.up} comes back` : ''}<br><i>It becomes:</i> ${lines({ ...on, up: it.up })[0]}`, pick: () => { if (moveWork(it, on)) done?.(); } }; });
+export const workRows = (text, done) => S.bag.filter(it => canMove(it, S.gear[it.slot])).map(it => { const on = S.gear[it.slot], c = moveCost(it); return { name: title(it), icon: ICON[it.slot], tint: GCOL[it.g], right: c + ' Gold', off: S.gold < c, act: 'Move', detail: `${text(it)}<br><i>The +${it.up} goes to:</i> ${on.name}${on.up ? `, and its +${on.up} comes back` : ''}<br><i>It becomes:</i> ${lines({ ...on, up: it.up })[0]}`, pick: () => { if (moveWork(it, on)) done?.(); } }; });
 export const canLearn = k => { const i = SKILLS.findIndex(s => s.id === k), s = SKILLS[i], up = SKILLS[i - 1]; return S.pts > 0 && (S.skills[k] || 0) < s.max && (!up || up.br !== s.br || (S.skills[up.id] || 0) > 0); };
 export function learn(k) { if (!canLearn(k)) return false; S.skills[k] = (S.skills[k] || 0) + 1; S.pts--; sum(); return true; }
 export function forget() { let n = 0; for (const k in S.skills) n += S.skills[k]; S.skills = {}; S.pts += n; sum(); return n; }
@@ -160,8 +166,8 @@ export function record(s = S) {
 }
 export const clock = t => { const h = t / 3600 | 0, m = (t / 60 | 0) % 60; return h ? `${h}h ${String(m).padStart(2, '0')}m` : `${m}m ${String(Math.floor(t % 60)).padStart(2, '0')}s`; };
 /* the same nine lines wherever the record is shown: [number, words, icon] */
-export const recordLines = (s = S) => { const r = record(s), of = k => `${r[k]} / ${ALL[k]}`; return [[clock(r.time), 'Time Played', 'campfire'], [r.foes, 'Foes Down', 'skull'], [r.fins, 'Executions', 'broadsword'], [r.falls, 'Falls', 'blood'], [r.streak, 'Best Streak', 'crossed-swords'], [of('people'), 'People Freed', 'hearts'], [of('favours'), 'Favours Done', 'scroll-unfurled'], [of('statues'), 'Statues Found', 'upgrade'], [of('chests'), 'Chests Found', 'locked-chest']]; };
+export const recordLines = (s = S) => { const r = record(s), of = k => `${r[k]} / ${ALL[k]}`; return [[clock(r.time), 'Time Played', 'campfire'], [r.foes, 'Foes Down', 'skull'], [r.fins, 'Executions', 'broadsword'], [r.falls, 'Falls', 'blood'], [r.streak, 'Best Streak', 'crossed-swords'], [of('people'), 'People Freed', 'hearts'], [of('favours'), 'Favours Done', 'scroll-unfurled'], [of('statues'), 'Trials Passed', 'upgrade'], [of('chests'), 'Chests Opened', 'locked-chest']]; };
 /* the journal's page of it */
-export const recordPage = () => { const r = record(); return { title: 'Record', sub: `${r.pct}% Complete${r.round > 1 ? ` &middot; Run ${r.round}` : ''}`, rows: [...recordLines().map(([v, w, icon]) => ({ name: w, icon, right: String(v) })), ...Object.entries(CHOICES).filter(([k, c]) => c[1][S.choice?.[k]]).map(([k, [name, how]], i) => ({ group: i ? '' : 'What You Chose', name, icon: 'scroll-unfurled', right: how[S.choice[k]][0], detail: `<b>${name}</b>${how[S.choice[k]][1]}<br><br>` }))], side: `<b>${r.pct}% Complete</b>The story, camps, people, favours, statues and chests all count.${r.round > 1 ? '<br><br>Camps, chests and the story are counted again in each run.' : ''}` }; };
+export const recordPage = () => { const r = record(); return { title: 'Record', sub: `${r.pct}% Complete${r.round > 1 ? ` &middot; Run ${r.round}` : ''}`, rows: [...recordLines().map(([v, w, icon]) => ({ name: w, icon, right: String(v) })), ...Object.entries(CHOICES).filter(([k, c]) => c[1][S.choice?.[k]]).map(([k, [name, how]], i) => ({ group: i ? '' : 'What You Chose', name, icon: 'scroll-unfurled', right: how[S.choice[k]][0], detail: `<b>${name}</b>${how[S.choice[k]][1]}<br><br>` }))], side: `<b>${r.pct}% Complete</b>The story, camps, people, favours, trials and chests all count.${r.round > 1 ? '<br><br>Camps, chests and the story are counted again in each run.' : ''}` }; };
 /* asked once more before the story starts again. go runs only when a copy of this game is safely put aside */
 export const againPage = (title, go, no) => { const o = other(); return { talk: true, title, sub: `Run ${(S.round || 1) + 1}`, back: no, text: 'You keep your level, your skills, your gear and your gold. The camps fill up again, the chests are lost again, and every foe is as strong as you are. Favours you have not handed in begin again.', /* Not Yet stays last: the book keeps the row he was on, and lands on the last one here */ rows: [{ name: 'Start Again, Harder', icon: 'skull', pick: () => { if (!keepDone()) { no(); return; } no(); go(); return 'close'; } }, { name: 'Not Yet', pick: no }], side: '', after: el => { const p = document.createElement('p'); p.className = 'say'; p.textContent = `This game is kept as it is now. Open it again from the title at any time.${o ? ` It takes the place of the one kept there: Level ${o.lv}, Run ${o.round || 1}.` : ''}`; el.querySelector('.say')?.after(p); } }; };

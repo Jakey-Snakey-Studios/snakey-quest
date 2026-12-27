@@ -1,9 +1,9 @@
 /* Every line the story says, in one place, so any of them can be changed without touching the game. Only change the words between the quotes.
-   Keep a line to 20 words or fewer: it has to be read in the middle of a walk or a fight. */
+   Keep a line to 20 words or fewer, and to 12 or fewer when it is heard in a fight. */
 
 /* ---------- names ---------- */
-/* the snake. If she is ever given a name, change it here and nowhere else */
-export const SNAKE = 'The Snake';
+/* the snake. The moves, the skills and the ring all say Cobra, so she speaks under that name too. People may still say snake. If she is ever given a name, change it here and nowhere else */
+export const SNAKE = 'The Cobra';
 const KING = 'Varkas', CAPTAIN = 'The Captain';
 /* the captains of the hunt get a first and a last name from these. None of them may be the name of somebody in the story */
 export const FIRST = ['Gorrik', 'Old Thorn', 'Hobb', 'Nettle', 'Crook', 'Mags', 'Bitter Wil', 'Tansy', 'Grubb', 'Pike', 'One Ear', 'Sorrel'];
@@ -14,12 +14,12 @@ export const VOICE = 'A Voice', PALE = 'A Pale Knight';
 /* ---------- story moments: each is heard once in a run. [who, line], [who, line] ---------- */
 export const SCENES = {
   /* the first time she is called */
-  snake: [[SNAKE, 'You called, so I came. Nobody has asked me that politely in a very long time.']],
+  snake: [[SNAKE, 'You called, so I came. Nobody ever asked me so politely.']],
   /* the forest: the Ruin King has fallen. He has no name yet */
   king: [[VOICE, 'That armour was mine once. You wear it badly, but at least you wear it.']],
   /* the village: the first toll, the first time the Gravelord calls the dead, and his fall */
-  bell: [[SNAKE, 'That bell. I do not like that bell. Somebody used to call me with one.']],
-  called: [[SNAKE, 'Three times. That is how he called me, Jakey. Please make it stop.']],
+  bell: [[SNAKE, 'I do not like that bell. Somebody called me with one.']],
+  called: [[SNAKE, 'Three times. That is how he called me. Please make it stop.']],
   gravelord: [[KING, 'I only rang the bell to see who would come. You did. And you brought her.']],
   /* the town has held for the first night */
   raid1: [[CAPTAIN, 'Morrow was a good gate man. He only ever opened it the once.']],
@@ -33,22 +33,22 @@ export const SCENES = {
   /* the crypt: the way in, then each seal as it breaks */
   crypt: [[SNAKE, 'I know these stairs. I know every one of them. Do not ask me how. Not yet.']],
   /* the same moment when the Sage has already told him the truth */
-  cryptTold: [[SNAKE, 'I know these stairs. The Sage told you why. I will tell you the rest when I am ready.']],
+  cryptTold: [[SNAKE, 'I know these stairs. The Sage told you why. The rest can wait.']],
   seal1: [[KING, 'One. I can hear her from here. She still goes quiet when she is frightened.']],
-  seal2: [[KING, 'Two. I built her a room with no doors, so that nothing could hurt her. She was not grateful.']],
-  seal3: [[KING, 'Three. Come in, both of you. Leave my armour by the door, and I will let you walk home.']],
+  seal2: [[KING, 'Two. I built her a room with no doors. She was not grateful.']],
+  seal3: [[KING, 'Three. Come in, both of you. Leave my armour, and you may walk home.']],
   /* in front of the great door */
   door: [[SNAKE, 'Wait. I have to say this before you go in.'], [SNAKE, 'I chose him first. I rode in his shadow, in that armour. He was kind, until he was afraid.'], [SNAKE, 'He wanted me for ever, so I left. I should have told you.'], [SNAKE, 'You never asked me to stay. That is why I did.']],
   /* and again, when the Sage has already told him */
   doorTold: [[SNAKE, 'Wait. You have heard it from the Sage. Now hear it from me.'], [SNAKE, 'I chose him first, and I was proud of it. He was kind, until he was afraid.'], [SNAKE, 'He wanted me for ever, so I left. I should have told you myself.'], [SNAKE, 'You never asked me to stay. That is why I did.']],
   /* the last fight: he steps out, he is half beaten, he falls */
-  meet: [[KING, 'There you are, old girl. You look thin. Has the boy not been feeding you?']],
+  meet: [[KING, 'There you are, old girl. Has the boy not been feeding you?']],
   /* the same, when she was given the Humming Stone */
-  meetStone: [[KING, 'You are humming, old girl. The boy gave you a pebble? I gave you a mountain.'], [SNAKE, 'He asked me if I wanted it.']],
+  meetStone: [[KING, 'You are humming, old girl. A pebble? I gave you a mountain.'], [SNAKE, 'He asked me if I wanted it.']],
   half: [[KING, 'She will leave you too. She always leaves.'], [SNAKE, 'I left you. It is not the same thing.']],
   /* he takes the snake, and she comes back. Her words come first: they say what to do */
-  stolen: [[SNAKE, 'Jakey! He holds on so tightly. Turn his blows aside, or step away late, and his grip slips.'], [KING, 'Come home, old girl. You still know the sound of my hand.']],
-  freed: [[SNAKE, 'I came to you because I wanted to. Remember that. Now, shall we?']],
+  stolen: [[SNAKE, 'Jakey! Counter him, or dodge late! His grip will slip!'], [KING, 'Come home, old girl. You still know the sound of my hand.']],
+  freed: [[SNAKE, 'I came to you because I wanted to. Now, shall we?']],
   demon: [[KING, 'For ever was shorter than I thought.'], [SNAKE, 'He never learned how to say goodbye. Come on, Jakey. I would like to see the sun.']],
 };
 
@@ -61,9 +61,9 @@ export const RULES = {
   stopped: ['The Call Is Broken', 'Now, While He Reels'],
   dead: ['The Dead Shield Him', 'Put Them Down, Or Strike From Behind'],
   leap: ['He Leaps', 'Get Out Of The Pink Ring'],
-  cracked: ['His Hide Is Cracked', 'Bolts And Heavy Blows Bite Deeper'],
+  cracked: ['His Hide Is Cracked', 'Bolts And Heavy Strikes Hurt Him More'],
   climb: ['She Climbs Out Of Sight', 'Get Out Of The Pink Ring'],
-  stolen: ['He Has Taken The Snake', 'Counter Him, Or Dodge At The Last Moment, Twice'],
+  stolen: ['He Has Taken The Cobra', 'Twice: Counter, Or Dodge At The Last Moment'],
   back: ['She Is Yours Again', ''],
   kneel: ['He Kneels', 'Go To Him And Call Her'],
 };
@@ -74,7 +74,7 @@ export const TRUTH = [
   ['He tried to keep her for ever. That was all. It was enough, and she left. He could not bear it, so he refused to die until she came back. People got tired of waiting, and sealed him in.', 'And The Seals?'],
   ['They are rotting. They keep him in, but they also keep him from dying. So break them yourself, all three, and then he can be ended like anybody else. He will ask you for her, and for the armour. Be polite. Say no.', 'I Will'],
 ];
-export const ASK_TRUTH = 'Ask About The Snake';
+export const ASK_TRUTH = 'Ask About The Cobra';
 
 /* ---------- the Captain, at each step of the story ---------- */
 export const ORDERS = {
@@ -220,7 +220,7 @@ export const HELP = {
   sergeant: ['Knives From The Wall', 'the watch throws them where the crowd is thickest'],
   scout: ['Blades In The Ground', 'four patches that cut and slow whoever walks there'],
   engineer: ['The Barricade', 'a cart and stakes that shut the west side'],
-  gem: ['A Storm Stone', 'the storm bar is full when it starts'],
+  gem: ['A Storm Stone', 'the Cobra ring is full when it starts'],
   warden: ['One More Round', 'once in the night, you get back up'],
   sage: ['A Quiet Corner', 'magic comes back faster'],
 };
@@ -237,7 +237,7 @@ export const MORROW = {
 };
 export const STONE = {
   ask: 'There it is. It says my name, every time. It is saying yours now, is it not? And hers. I would like it very much. But you are the one who carried it down. Who keeps it?',
-  toGem: 'Give It To The Gem Cutter', toSnake: 'Give It To The Snake', longer: 'She Stays Longer', got: 'She Stays 4 Seconds Longer',
+  toGem: 'Give It To The Gem Cutter', toSnake: 'Give It To The Cobra', longer: 'She Stays Longer', got: 'She Stays 4 Seconds Longer',
   gem: 'To her? Well. She has been lonely longer than I have. Mind she does not swallow it.',
   kept: 'Give it here. There, it only wanted company. This one is quieter, and it is yours.',
   snake: 'It knows a song I had forgotten. I will stay a little longer now, when you call.',
@@ -245,7 +245,7 @@ export const STONE = {
 /* how the choices are written in the journal: { which: [name, { choice: [short, long] }] } */
 export const CHOICES = {
   morrow: ['Morrow, Who Opened The Gate', { spared: ['Let Go', 'He walked home, to sit by his mother’s grave.'], ended: ['Laid To Rest', 'The Sergeant put him beside his mother.'] }],
-  stone: ['The Humming Stone', { gem: ['The Gem Cutter', 'It only wanted company. So did the Gem Cutter.'], snake: ['The Snake', 'She hums to it when she thinks nobody can hear.'] }],
+  stone: ['The Humming Stone', { gem: ['The Gem Cutter', 'It only wanted company. So did the Gem Cutter.'], snake: ['The Cobra', 'She hums to it when she thinks nobody can hear.'] }],
 };
 
 /* ---------- things to read, four to each area. by: a hint for the journal while it is still out there ---------- */
@@ -293,34 +293,34 @@ export const BANTER = {
   /* the forest */
   'Grizzle Redcap': ['Red hat. Big knife. Small boy. This will not take long.', 'Back again? I told everyone about you. They laughed for an hour.', 'Mind the hat. It is a good hat.'],
   'Hollow Ned': ['Hit the shield. Everyone does. I have had it nineteen years.', 'You again. The shield remembers you. So do I.', 'Nineteen years, and you went round it.'],
-  'Ulgra Ashhand': ['Magic only tickles. Bring me something warmer, little knight.', 'I kept your place by the fire. You left in such a hurry.', 'Warm. At last.'],
+  'Ulgra Ashhand': ['Magic only tickles. Bring me something warmer, little knight.', 'I kept your place by the fire. You left in a hurry.', 'Warm. At last.'],
   /* the village. She is the mother Morrow heard */
   'Mother Morrow': ['Have you seen my boy? He always opens the gate for me.', 'You came back. My boy never comes back.', 'If you see him, tell him to come in. It is late.'],
   'Brakka The Loud': ['BRAKKA! That is my name! I SAID, BRAKKA!', 'YOU AGAIN! SPEAK UP THIS TIME!', 'Oh. It is quiet.'],
-  'Rasp': ['Hush. I was listening to you breathe. You do it far too loudly.', 'I know how you step now. You lean to the left.', 'I never heard you.'],
+  'Rasp': ['Hush. I was listening to you breathe. Far too loudly.', 'I know how you step now. You lean to the left.', 'I never heard you.'],
   /* the two nights in the town */
   'Morrow, Who Opened The Gate': ['I heard my mother calling. I only opened it for her.', 'I can still hear her. Stand aside, please. She will be cold.', 'She has stopped calling. Thank you.'],
   'Skarn Ashhand': ['Ulgra was my sister. She owed me money. So now you do.', 'Ulgra fell over once and stayed down. You should learn from her.', 'Call it even.'],
-  'The Whisperer': ['He told me your name, Jakey. He says it as if it were his.', 'He knew you would get up. He is very pleased with you.', 'He will have to speak for himself now.'],
+  'The Whisperer': ['He told me your name. He says it like his own.', 'He knew you would get up. He is very pleased with you.', 'He will have to speak for himself now.'],
   /* the pass */
   'Sixteeth': ['I had thirty-two once. I keep a list of who took them.', 'There you are. You are on the list now.', 'That makes five.'],
-  'Vexa Kinslayer': ['I had four sisters and a throne to share. Now I have a cave.', 'You remind me of my sisters. They got up once, too.', 'Do not tell my sisters. They would only gloat.'],
+  'Vexa Kinslayer': ['I had four sisters and one throne. Now I have a cave.', 'You remind me of my sisters. They got up once, too.', 'Do not tell my sisters. They would only gloat.'],
   'Dregg The Patient': ['Take your time. I have been standing here since the spring.', 'I said you would be back. I did not even sit down.', 'Well. That was worth the wait.'],
   /* the crypt */
-  'Ser Dregan The Unwashed': ['A guest! Forgive the smell. I swore not to wash until the king rose.', 'Still clean, I see. Give it time down here.', 'A bath, then. Finally.'],
-  'The Pale Cantor': ['Hush. He likes the hymn sung softly, and you are off the beat.', 'Again, from the second verse. You died in the middle of it.', 'No encore, then.'],
+  'Ser Dregan The Unwashed': ['Forgive the smell. I swore not to wash until the king rose.', 'Still clean, I see. Give it time down here.', 'A bath, then. Finally.'],
+  'The Pale Cantor': ['Hush. He likes the hymn soft, and you are off the beat.', 'Again, from the second verse. You died in the middle of it.', 'No encore, then.'],
   /* the favours */
   'Mudjaw Hammerhand': ['Good hammer. Cracks nuts. Cracks knights. Same noise.', 'Little nut came back. Still in shell.', 'Hammer heavy now. You carry.'],
   'Aldric, Who Carried The Colours': ['Stand fast. The watch is coming. The watch is always coming.', 'Fall in, lad. You are late. We are all late.', 'Tell the Sergeant I still had them.'],
   'Old Grindstone': ['Round and round and round. Who woke the stone?', 'Stone turns. You turn. Everything turns to flour.', 'Stop. Good. Stop.'],
-  'The One Who Listens': ['It says my name. It says it so much better than you would.', 'It told me you would come back. It tells me everything.', 'Quiet. I had forgotten quiet.'],
-  'Torvin The First': ['I hit. That is all I do. Do not ask about my brother.', 'Same plan as last time. It worked, did it not?', 'Tell the Warden we were good for it.'],
+  'The One Who Listens': ['It says my name. It says it better than you would.', 'It told me you would come back. It tells me everything.', 'Quiet. I had forgotten quiet.'],
+  'Torvin The First': ['I hit. That is all I do. Never mind my brother.', 'Same plan as last time. It worked, did it not?', 'Tell the Warden we were good for it.'],
   'Tarn The Second': ['You looked at him first. Everybody does.', 'You looked at him first again. You never learn.', 'You looked at me. Nobody looks at me.'],
-  'The Charmer': ['Such an old, tired snake. I know a tune she used to dance to.', 'She did not dance last time. She only watched you fall.', 'She never danced for him, either.'],
+  'The Charmer': ['Such a tired old snake. I know a tune she danced to.', 'She did not dance last time. She only watched you fall.', 'She never danced for him, either.'],
 };
 /* the ones with made up names, from the hunt: one of each is picked */
 export const HUNTED = [
-  ['I heard there was money for my head. I was hoping for more.', 'You are the one with the snake? I expected somebody taller.', 'My mother said I would meet a knight one day. She did not mean it kindly.', 'Nobody sent me. I do this for the love of it.'],
+  ['There is money for my head? I was hoping for more.', 'You are the one with the snake? I expected somebody taller.', 'Mother said I would meet a knight. She was not pleased.', 'Nobody sent me. I do this for the love of it.'],
   ['Still walking? I told them I had finished you.', 'I wear something of yours now. Guess what.', 'Twice in one life. You must enjoy this.'],
   ['Tell the Captain I was the expensive one.', 'I should have stayed a baker.', 'Fair. That was fair.'],
 ];
@@ -411,8 +411,8 @@ export const OPENING = {
   skip: 'Hold To Skip',
   learn: {
     strike: 'Strike', counter: 'Counter When The Sign Shows', dodge: 'Pink Ring: Dodge Away', stun: 'Stun A Foe', finish: 'Strike Until It Glows, Then Strike Again',
-    guard: 'Guard Just As The Blow Lands', dodgeOld: 'Pink Ring: Roll Away', glow: 'Finish A Glowing Foe',
-    cobra: 'Call The Cobra', bolt: 'Throw A Magic Bolt', boom: 'Throw Them All Back', boomOld: 'Then Let Go, To Throw Them All Back',
+    guard: 'Guard Just As The Blow Lands', dodgeOld: 'Pink Ring: Roll Away', glow: 'Execute A Glowing Foe',
+    cobra: 'Call The Cobra', bolt: 'Throw A Magic Bolt', boom: 'Explosion: Clear The Space Around You', boomOld: 'Then Let Go: Explosion',
     potion: 'Drink A Potion', shield: 'Stun The Shield Bearer First', shieldOld: 'Kick The Shield Bearer First', skill: 'Spend Your Skill Point In The Journal',
   },
 };
@@ -435,7 +435,7 @@ export const CHAPTER = {
 export const SEAL = {
   shut: 'Sealed',
   /* what he has to do, one for each kind */
-  how: { lamps: 'Light All The Braziers With Bolts. Be Quick', stones: 'Touch The Stones In Order. One Light, Two, Three', rock: 'An Explosion Would Break The Cracked Stone', ring: 'Stand In The Ring Of Light' },
+  how: { lamps: 'Light Every Brazier With Bolts Before They Go Out', stones: 'Touch The Stones In Order: One Light, Two, Three', rock: 'An Explosion Would Break The Cracked Stone', ring: 'Stand In The Ring Of Light' },
   touch: 'Touch The Stone', out: 'The Fires Went Out. Try Again', wrong: 'Wrong Stone. Start With One Light', stay: 'Stay In The Light',
   open: 'The Seal Breaks', can: 'The Chest Is Yours', gift: 'Something Old In The Chest', point: 'One Skill Point',
 };

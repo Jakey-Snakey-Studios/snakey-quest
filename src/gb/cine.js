@@ -22,6 +22,8 @@ const css = () => { if (typeof document === 'undefined' || !document.head) retur
 /* every button held at this moment, and since when: a scene is skipped by holding one for this long. Pause, the walking keys and the sticks do not count */
 const HOLD = .5, down = new Map(); let hitAt = 0; const key = (k, on) => { if (!on) down.delete(k); else if (!down.has(k)) down.set(k, hitAt = performance.now()); }, on_ = (n, f) => globalThis.addEventListener?.(n, f);
 on_('keydown', e => { if (!e.repeat && !/^(Escape|F\d+|Key[WASD]|Arrow.+)$/.test(e.code)) key(e.code, true); }); on_('keyup', e => key(e.code, false)); on_('mousedown', e => key('m' + e.button, true)); on_('mouseup', e => key('m' + e.button, false)); on_('blur', () => down.clear());
+/* a finger counts as a button too, but not the one on the thumb stick, unless a scene is on and the screen says to hold */
+on_('pointerdown', e => { if (e.pointerType === 'touch' && (e.clientX > innerWidth * .4 || document.getElementById('skip')?.hidden === false)) key('t' + e.pointerId, true); }); for (const n of ['pointerup', 'pointercancel']) on_(n, e => key('t' + e.pointerId, false));
 const pads = () => { for (const g of globalThis.navigator?.getGamepads?.() || []) { if (!g || g.mapping !== 'standard') continue; for (let i = 0; i < g.buttons.length; i++) if (i !== 9 && i !== 16 /* the touch controls keep this one down for good */) key(i, g.buttons[i].pressed); return; } /* the controller is gone, and whatever was held on it */ for (const k of down.keys()) if (typeof k === 'number') down.delete(k); };
 /* one of them went down after this moment, and is still down */
 const held = t0 => { for (const t of down.values()) if (t > t0) return true; return false; };
@@ -48,7 +50,7 @@ export class Cine {
   /* every frame, before the chase camera moves */
   watch(dt, G, Q, I) {
     const { P, Dn, CH } = this, b = Q?.on ? Q.boss : null, play = G.mode === 'play' && !G.panel; this.I = I; if (play && this.nameT > 0 && (this.nameT -= dt) <= 0) this.name(); if (play && !this.shot) this.since += dt; if (!Object.is(this.run, S.round)) { this.run = S.round; this.fresh(); } if (b !== this.last) { this.last = b; this.wait = b && this.grand(b, Q) ? 2 : 0; }
-    CH.foe = b && b.K.big && b.state !== 'dead' && !P.dead && G.mode === 'play' ? b : null;
+    /* in a free fight nobody is named as the boss: then it is whoever is one */ const big = b || (Q?.on ? null : Dn.H?.list.find(e => e.boss && e.state !== 'dead' && Math.hypot(e.pos.x - P.pos.x, e.pos.z - P.pos.z) < 15)); CH.foe = big && big.K.big && big.state !== 'dead' && !P.dead && G.mode === 'play' ? big : null;
     if (this.who) { if (G.mode !== 'book') { this.end(.8); this.who = null; } else this.chat(dt); }
     if (this.lock > 0) { pads(); if (!down.size || (this.lock -= dt) <= 0) this.lock = 0; }
     if (this.queue && play && this.ripe) { const [l, o] = this.queue; this.queue = null; this.roll(l, o); }
@@ -77,7 +79,7 @@ export class Cine {
   get ripe() { return !this.Dn.sc && !this.Dn.kill && !this.P.rolling && !this.P.foe; }
   /* plays it, or says so at once through done. A shot the lens has no clear place for is left out */
   roll(list, o = {}) {
-    const { P } = this; if (!this.may || P.dead || this.shot || this.who || this.queue || !(on() || list.some(s => s.stay))) { o.done?.(false); return false; } if (!list[0].slow && !this.ripe) { this.queue = [list, o]; return true; }
+    const { P } = this; if (!this.may || P.dead || this.shot || this.who || this.queue || !(on() || list.some(s => s.stay))) { /* Story Camera is off: nothing is shown, but what is said is still said */ if (this.may && !P.dead && !on() && !o.hush) for (const s of list) { const l = words(s.line); if (l) this.G?.say?.(l[1], l[0]); } o.done?.(false); return false; } if (!list[0].slow && !this.ripe) { this.queue = [list, o]; return true; }
     pads(); this.shot = { list, o, i: -1, t: 0, t0: performance.now(), held: 0, vx: 0, vz: 0, yaw: o.yaw ?? this.CH.yaw, a: V(), b: V(), m: V(), n: V(), s: null, plain: false, secs: 0, read: 0, kept: false }; this.star = null; this.bx = this.bz = 0; const live = list[0].slow; if (!live) { this.still(o.yaw ?? P.aim); this.settle(null); } P.held2 = true;
     if (!this.cue(0)) { this.wrap(false); return false; } const el = $('skip'); if (el) { el.hidden = false; const w = LINES.OPENING?.skip; if (w && el.lastChild) el.lastChild.textContent = w; } return true;
   }
@@ -121,7 +123,7 @@ export class Cine {
   crowd(e) { let c = this.between(this.P.pos, e.pos) ? 3 : 0; for (const o of this.H.list) if (o !== e && o.state !== 'dead' && this.between(o.pos, e.pos)) c += .5; return c; }
   between(o, to) { const x = to.x - p0.x, z = to.z - p0.z, l = Math.hypot(x, z) || 1, a = ((o.x - p0.x) * x + (o.z - p0.z) * z) / l, b = Math.abs((o.x - p0.x) * z - (o.z - p0.z) * x) / l; return a > -.9 && a < l - .4 && b < .9; }
   /* he stands quietly and looks that way. A cut, a cast or a charge he was in the middle of ends here: whole moves were waited for */
-  still(yaw) { const P = this.P; P.vel.set(0, 0, 0); P.aim = yaw; P.stance = Math.max(P.stance || 0, 1); P.blocking = false; this.slack?.(); P.next = P.next2 = P.late = P.lock = 0; P.finWish = P.ctrWish = P.boomWish = P.wish = 0; if (P.sw && !P.sw.whole) { P.sw0 = P.sw; P.sw = null; P.tgt = P.go = null; } P.castT = 9; if (P.chargeT > 0) { P.chargeT = 0; this.hush?.(); } }
+  still(yaw) { const P = this.P; P.vel.set(0, 0, 0); P.aim = yaw; P.stance = Math.max(P.stance || 0, 1); P.blocking = false; this.slack?.(); P.next = P.next2 = P.late = P.lock = 0; P.finWish = P.ctrWish = P.boomWish = P.wish = 0; if (P.sw && !P.sw.whole) { P.sw0 = P.sw; P.sw = null; P.tgt = P.go = null; } P.castT = 9; if (P.chargeT > 0 || P.gather > 0) { P.chargeT = P.gather = 0; this.hush?.(); } }
   /* ---------- the first look at a new area: its name, and the place itself from out on the road, back over his shoulder. The name comes even when the camera has to stay where it is ---------- */
   /* is this the first way in, with the name still to come? main.js asks it for the card of the journey */
   first(area, Q, camps) { return !(!Q?.on || !this.CH || !camps || this.seen.has(area) || S.flags['saw_' + area] || camps.some(c => S.camps[c.name])); }

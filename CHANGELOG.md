@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.4.0 Weight And Steel (26 Dec 2026, test page only: /snakey-quest/next/)
+## 0.4.0 Weight And Steel (live 26 Dec 2026, on Jacob's word)
 Movement
 - Jakey moves as one body: guard, walk, run and strikes come from one swordsman's recordings, his feet stay planted, and every move flows into the next.
 - New start, stop and turn. He watches the nearest enemy and shifts his weight on guard.

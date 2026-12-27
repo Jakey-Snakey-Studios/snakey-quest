@@ -56,7 +56,7 @@
 #menu .ft{position:absolute;left:calc(var(--u)*186);bottom:calc(var(--u)*58);display:flex;gap:calc(var(--u)*40);font-size:calc(var(--u)*24);color:var(--sand)}
 #menu.wide .ft{left:50%;transform:translateX(-50%)}
 #menu .ft span{display:flex;align-items:center;gap:calc(var(--u)*12)}
-.key{display:inline-grid;place-items:center;min-width:calc(var(--u)*42);height:calc(var(--u)*42);padding:0 calc(var(--u)*12);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid #a87a3a;background:#1a110bee;color:#fff;font:700 calc(var(--u)*20)/1 "Segoe UI",system-ui,sans-serif;text-shadow:none;white-space:nowrap}
+.key{display:inline-grid;place-items:center;min-width:calc(var(--u)*42);height:calc(var(--u)*42);padding:0 calc(var(--u)*12);border-radius:calc(var(--u)*8);border:calc(var(--u)*2) solid #a87a3a;background:#1a110bee;color:#fff;font:700 calc(var(--u)*23)/1 "Alegreya Sans","Segoe UI",system-ui,sans-serif;text-shadow:none;white-space:nowrap}
 .key.pad{border-radius:calc(var(--u)*24)}.key.a{background:#2f7d3a;border-color:#2f7d3a}.key.b{background:#a63a2e;border-color:#a63a2e}.key.x{background:#2f5fa6;border-color:#2f5fa6}.key.y{background:#a87a12;border-color:#a87a12}
 
 /* controls, settings, credits */
@@ -94,13 +94,13 @@
 #menu .todo{display:flex;flex-direction:column}#menu .todo span{font-size:calc(var(--u)*24);line-height:1.4;font-weight:600;color:#fff6df}
 
 /* the names after the ending, over the last picture */
-#roll{position:fixed;inset:0;z-index:8;overflow:hidden;text-align:center;touch-action:none;background:#0a0705c4;animation:dim 2.4s ease-out;color:#e8dcc4;font:500 calc(var(--u)*27)/1.5 "Segoe UI",system-ui,sans-serif;user-select:none}
+#roll{position:fixed;inset:0;z-index:8;overflow:hidden;text-align:center;touch-action:none;background:#0a0705c4;animation:dim 2.4s ease-out;color:#e8dcc4;font:500 calc(var(--u)*28)/1.5 "Alegreya Sans","Segoe UI",system-ui,sans-serif;user-select:none}
 @keyframes dim{from{background:#0a070500}to{background:#0a0705c4}}
 #roll .in{position:absolute;left:50%;top:0;width:min(calc(var(--u)*1100),88vw);margin-left:calc(min(calc(var(--u)*1100),88vw)/-2);padding:calc(50vh - var(--u)*150) 0 60vh;will-change:transform}
 #roll .logo{font-size:calc(var(--u)*150);margin-bottom:42vh;animation:rise 1.4s ease-out both}
 #roll .cr{margin-bottom:calc(var(--u)*64);text-shadow:0 2px 8px #000}#roll .cr b{display:block;margin-bottom:calc(var(--u)*6);font:700 calc(var(--u)*36)/1.3 Cinzel,Georgia,serif;color:var(--gold)}
 #roll .ty{margin-top:46vh;font:700 calc(var(--u)*60)/1.2 Cinzel,Georgia,serif;color:var(--pale);text-shadow:0 2px 12px #000}
-#roll .ft{position:absolute;right:calc(var(--u)*58);bottom:calc(var(--u)*48);display:flex;align-items:center;gap:calc(var(--u)*36);font:600 calc(var(--u)*22)/1.2 "Segoe UI",system-ui,sans-serif;color:var(--sand);opacity:.8}#roll .ft span{display:flex;align-items:center;gap:calc(var(--u)*12)}#roll.fast .ft span:first-child{color:#fff6df}
+#roll .ft{position:absolute;right:calc(var(--u)*58);bottom:calc(var(--u)*48);display:flex;align-items:center;gap:calc(var(--u)*36);font:600 calc(var(--u)*25)/1.2 "Alegreya Sans","Segoe UI",system-ui,sans-serif;color:var(--sand);opacity:.8}#roll .ft span{display:flex;align-items:center;gap:calc(var(--u)*12)}#roll.fast .ft span:first-child{color:#fff6df}
 
 /* going somewhere */
 #card{z-index:12;background:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s}
@@ -123,7 +123,7 @@
 #book h1{margin:0;font:800 calc(var(--u)*60)/1.1 Cinzel,Georgia,serif;color:var(--pale)}#book .hd{display:flex;align-items:baseline;justify-content:space-between;gap:calc(var(--u)*40)}
 #book .sub{color:var(--gold);font-size:calc(var(--u)*28)}#book .rule{margin:calc(var(--u)*14) 0 calc(var(--u)*22);flex:none}
 #book .tabs{display:flex;align-items:center;gap:calc(var(--u)*12);margin-bottom:calc(var(--u)*26)}#book .tabs button{all:unset;cursor:pointer;padding:calc(var(--u)*8) calc(var(--u)*30);color:var(--sand);border-bottom:calc(var(--u)*3) solid transparent;font-size:calc(var(--u)*30)}#book .tabs button.on{color:#fff6df;border-color:var(--gold)}
-#book:not(.pad) .tabs .key{display:none}
+
 #book .bd{flex:1;min-height:0;display:flex;gap:calc(var(--u)*50)}#book .rows{flex:0 0 52%;overflow:auto;scrollbar-width:thin;scrollbar-color:#a87a3a #0000;padding-right:calc(var(--u)*10)}
 #book.cols .rows{flex:1 1 0}#book h2{margin:0 0 calc(var(--u)*10);font:700 calc(var(--u)*32)/1.2 Cinzel,serif;color:var(--gold)}
 #book .grp{margin:calc(var(--u)*18) 0 calc(var(--u)*4);color:var(--gold);font-size:calc(var(--u)*24)}#book .grp:first-child{margin-top:0}
@@ -161,7 +161,7 @@ body.learn #st,body.learn #mw,body.learn #clock{visibility:hidden}
 #hud:has(#lesson:not([hidden])) :is(#streak,#stl){visibility:hidden}
 /* a scene: what is said, on the lower black bar, and how to skip it */
 #cap{position:fixed;z-index:5;left:50%;bottom:calc(var(--u)*12);transform:translateX(-50%);width:max-content;max-width:min(calc(var(--u)*1240),72vw);text-align:center;pointer-events:none;font:600 calc(var(--u)*29)/1.3 "Segoe UI",system-ui,sans-serif;color:#fff6df;text-shadow:0 2px 8px #000}#cap b{display:block;font:700 calc(var(--u)*25)/1.25 Cinzel,Georgia,serif;color:var(--gold)}
-#skip{position:fixed;z-index:5;right:calc(var(--u)*48);bottom:calc(var(--u)*34);overflow:hidden;padding:calc(var(--u)*6) calc(var(--u)*14) calc(var(--u)*9);pointer-events:none;font:600 calc(var(--u)*20)/1.2 "Segoe UI",system-ui,sans-serif;color:var(--sand);opacity:.75}#skip i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*4);background:var(--gold);transform:scaleX(0);transform-origin:left}
+#skip{position:fixed;z-index:5;right:calc(var(--u)*48);bottom:calc(var(--u)*34);overflow:hidden;padding:calc(var(--u)*6) calc(var(--u)*14) calc(var(--u)*9);pointer-events:none;font:600 calc(var(--u)*25)/1.2 "Alegreya Sans","Segoe UI",system-ui,sans-serif;color:var(--sand);opacity:.75}#skip i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--u)*4);background:var(--gold);transform:scaleX(0);transform-origin:left}
 body:not(.play) #cap,body:not(.play) #skip{display:none}
 /* the name of a place, on the first way in */
 #chap{position:fixed;z-index:4;left:0;right:0;top:27%;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s;font:600 calc(var(--u)*34)/1.3 Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 calc(var(--u)*3) calc(var(--u)*16) #000}#chap.on{opacity:1}
@@ -174,20 +174,15 @@ body:not(.play) #chap{opacity:0;transition:none}body.large #chap{font-size:calc(
 #marks i,#warn i{z-index:2}
 /* a Legendary piece has dropped: its name, on the side where nothing else is */
 #prize{position:absolute;left:40px;top:36%;display:flex;align-items:center;gap:calc(var(--u)*18);max-width:calc(var(--u)*520);padding:calc(var(--u)*14) calc(var(--u)*40) calc(var(--u)*14) calc(var(--u)*20);background:linear-gradient(90deg,#0a0705d8,#0a070500);border-left:calc(var(--u)*4) solid #ffb84a;font-family:Cinzel,Georgia,serif;color:#fff6df;opacity:0;transition:opacity .35s}
-#prize .ic{flex:none;width:calc(var(--u)*56);height:calc(var(--u)*56);color:#ffb84a}#prize small{display:block;font:700 calc(var(--u)*21)/1.3 Cinzel,Georgia,serif;color:var(--gold)}#prize b{display:block;font:700 calc(var(--u)*34)/1.2 Cinzel,Georgia,serif}#prize div>span{font:600 calc(var(--u)*21)/1.4 "Segoe UI",system-ui,sans-serif;color:var(--sand)}
+#prize .ic{flex:none;width:calc(var(--u)*56);height:calc(var(--u)*56);color:#ffb84a}#prize small{display:block;font:700 calc(var(--u)*24)/1.3 Cinzel,Georgia,serif;color:var(--gold)}#prize b{display:block;font:700 calc(var(--u)*34)/1.2 Cinzel,Georgia,serif}#prize div>span{font:600 calc(var(--u)*25)/1.3 "Alegreya Sans","Segoe UI",system-ui,sans-serif;color:var(--sand)}
 
 /* Text Size: Large. What is said, the prompts and the big words grow by about a third, and the prompts move up to leave room for three or four lines under them */
-body.large #say{font-size:calc(var(--u)*38);max-width:clamp(300px,calc(100vw - 800px),1100px)}body.large #say b{font-size:calc(var(--u)*33)}
-body.large #book .say{font-size:calc(var(--u)*36)}body.large #book .dt{font-size:calc(var(--u)*30)}body.large #book .row{font-size:calc(var(--u)*32)}
+/* most sizes come from --t in hud.css. Only what is not named there stands here */
 body.large #cap{font-size:calc(var(--u)*37);max-width:min(calc(var(--u)*1400),76vw)}body.large #cap b{font-size:calc(var(--u)*31)}
-body.large #use{bottom:30%;font-size:calc(var(--u)*37)}body.large #lesson{bottom:39%;font-size:calc(var(--u)*41)}body.large #lesson em{font-size:calc(var(--u)*31)}
-body.large #use .key,body.large #lesson .key{min-width:calc(var(--u)*54);height:calc(var(--u)*54);font-size:calc(var(--u)*26)}
-body.large #skip{font-size:calc(var(--u)*26)}
-body.large #feed{font-size:calc(var(--u)*32)}body.large #quest{font-size:calc(var(--u)*27);max-width:calc(var(--u)*600)}body.large #quest b{font-size:calc(var(--u)*34)}
-body.large #hud #toast{font-size:clamp(28px,3.1vh,35px)}body.large #hud #toast b{font-size:clamp(54px,5.9vh,66px)}
-body.large #way{font-size:24px}body.large #prize{max-width:calc(var(--u)*640)}body.large #prize b{font-size:calc(var(--u)*42)}body.large #prize small,body.large #prize div>span{font-size:calc(var(--u)*27)}
+
+body.large #skip{font-size:calc(var(--u)*30)}
+body.large #prize{max-width:calc(var(--u)*640)}body.large #prize b{font-size:calc(var(--u)*42)}body.large #prize small,body.large #prize div>span{font-size:calc(var(--u)*31)}
 /* Fewer Flashes: the red edge when he is hit is thinner and dimmer, and nothing blinks */
 body.mild #red{box-shadow:inset 0 0 90px 0 #d0140c80;transition:opacity .25s}body.mild #marks i.on,body.mild #st.full #stb{animation:none}
-/* a boss has his name and his bar at the top: the line about the streak goes under them */
-#hud:has(#foe:not([hidden])) #streak{position:absolute;left:0;right:0;top:calc(var(--u)*190 - 24px)}
+
 #use.no{border-left-color:#b9896a;color:#d8c8b0;font-size:calc(var(--u)*24)}

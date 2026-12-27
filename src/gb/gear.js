@@ -58,7 +58,7 @@ export class Worn {
     /* is a fight on? */ let near = false; for (const e of H.list) if (e.state !== 'dead' && !e.post && Math.hypot(e.pos.x - P.pos.x, e.pos.z - P.pos.z) < F.near) { near = true; break; } if (near) this.calm = 0; else if ((this.calm += dt) > F.gap) this.first = true;
     if (ST.ra === 'warm' && this.calm > RULE.warm.after && P.hp < P.max) P.hp = Math.min(P.max, P.hp + P.max * RULE.warm.rate * dt); if (P.scene) return;
     /* the moment a heavy strike or a counter lands, whether it met anybody or not */
-    const s = P.sw; if (!s) this.sw = null; else { if (s !== this.sw || P.swT < this.swT) { this.sw = s; this.did = false; } this.swT = P.swT; if (!this.did && P.swT >= s.hit) { this.did = true; if (ST.rs === 'line' && HEAVY.includes(s)) this.light(P); else if (ST.rs === 'spark' && s === MOVES.counter && !P.dull) this.jump(P.pos.x, P.pos.z, RULE.spark, ST.sword, 0xb48cff, P.struck); } }
+    const s = P.sw; if (!s) this.sw = null; else { if (s !== this.sw || P.swT < this.swT) { this.sw = s; this.did = false; } this.swT = P.swT; if (!this.did && P.swT >= s.hit) { this.did = true; if (ST.rs === 'line' && HEAVY.includes(s)) this.light(P); else if (ST.rs === 'spark' && s.counter && !P.dull) this.jump(P.pos.x, P.pos.z, RULE.spark, ST.sword, 0xb48cff, P.struck); } }
     if (this.due) { this.due = false; this.jump(this.dx, this.dz, RULE.look, ST.bolt, 0x9a5cff); } if (this.line.on) this.burn(dt);
   }
   /* a line of fire from his feet, straight ahead. A new one takes the place of the last */

@@ -2,50 +2,80 @@
 import * as THREE from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { T, clamp, wrap } from './config.js';
-import { rayWorld, openLine, collide } from './arena.js';
-import { spellRing, bolt as arc } from '../fx.js';
+import { rayWorld, openLine, collide, field } from './arena.js';
 import { play } from './audio.js';
 import * as HERO from './hero.js';
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V(0, 1, 0), S1 = V(), P1 = V(), HIDE = new THREE.Matrix4().makeScale(0, 0, 0), N = 24;
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = V(0, 1, 0), S1 = V(), P1 = V(), a0 = V(), a1 = V(), N = 30;
 /* things that are no foe and still catch a bolt: { x, z, hit }. finds.js puts the cold braziers of a sealed chest here and reads hit */
 export const LAMPS = [];
+/* ---------- the three elements. Fire spreads, frost stops, storm jumps. Every number is here.
+   tap: speed in metres a second, how hard (1 = a full bolt), how many at once. great: the spell he holds the button for. chain: how many more a spark jumps to, how far, and what is left of it each time ---------- */
+export const SPELL = {
+  fire: { speed: 24, k: 1, splash: 1.3, side: .27, burn: 3, great: { speed: 18, k: 2.4, r: 3, patch: 3 } },
+  frost: { speed: 32, k: .4, shots: 3, gap: .07, great: { k: 1.7, far: 9, wide: .85, step: .034 } },
+  storm: { k: .8, chain: 1, jump: 5, keep: .6, great: { speed: 5.2, k: .34, t: 2.5, r: 3.4, gap: .28 } },
+  greatCost: 20, greatFrom: .22, greatFull: .55
+};
+export const ELS = ['storm', 'fire', 'frost'];
 export class Magic {
-  constructor(S, fx, cam) {
-    this.S = S; this.fx = fx; this.cam = cam; const mk = (c, o) => { const m = new THREE.InstancedMesh(new THREE.OctahedronGeometry(.5, 1), new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false }), N); m.frustumCulled = false; m.renderOrder = 20; for (let i = 0; i < N; i++) m.setMatrixAt(i, HIDE); S.add(m); return m; };
-    this.outer = mk(0x7a2cff, .8); this.core = mk(0xffffff, 1); this.b = Array.from({ length: N }, () => ({ on: false, off: V(), hit: [] })); this.arcs = [];
-    this.ring = spellRing(0, 0, 1); this.ring.visible = false; S.add(this.ring); this.wave = spellRing(0, 0, 1); this.wave.visible = false; S.add(this.wave); this.waveT = 9;
-    /* magic gathers over his raised hand while charging */
-    this.orb = new THREE.Sprite(fx.spr.material.clone()); this.orb.visible = false; S.add(this.orb);
-  }
-  clear() { for (const b of this.b) b.on = false; for (const a of this.arcs) this.drop(a); this.arcs.length = 0; this.ring.visible = this.wave.visible = this.orb.visible = false; this.waveT = 9; for (const m of [this.outer, this.core]) { for (let i = 0; i < N; i++) m.setMatrixAt(i, HIDE); m.instanceMatrix.needsUpdate = true; } }
-  drop(a) { this.S.remove(a.g); a.g.traverse(o => o.geometry?.dispose()); }
+  constructor(S, fx, cam) { Object.assign(this, { S, fx, cam }); /* the pictures: spell.js. main.js puts it here once the ice has loaded */ this.sp = null; this.b = Array.from({ length: N }, () => ({ on: false, off: V(), hit: [], p: V() })); this.zaps = []; this.rows = []; this.orbs = []; this.patches = []; }
+  clear() { for (const b of this.b) this.end(b); this.zaps.length = this.rows.length = this.orbs.length = this.patches.length = 0; this.sp?.clear(); }
+  /* a film shot is on and the fight stands still: whatever was in the air goes out, and its smoke, sparks and light die away as they should */
+  fade(dt) { for (const b of this.b) if (b.on) this.end(b); this.zaps.length = this.rows.length = this.orbs.length = 0; this.sp?.step(dt, this.cam); }
+  end(b) { b.on = false; if (b.ice) { b.ice.t = b.ice.life; b.ice = null; } if (b.tail) { b.tail.on = false; b.tail = null; } }
   /* the bolt is judged along the aim line from his body, and only drawn from his hand, so nothing close is missed */
   /* k: how much of a full bolt it is. The two at the sides of a split one are less */
-  cast(pos, hand, yaw, k = 1) { const b = this.b.find(q => !q.on); if (!b) return; const w = rayWorld(pos.x, pos.z, Math.sin(yaw), Math.cos(yaw), T.boltRange, .8); if (k === 1) this.last = b; Object.assign(b, { on: true, k, x: pos.x, z: pos.z, dx: Math.sin(yaw), dz: Math.cos(yaw), yaw, t: 0, end: w.t, wall: !!w.n, left: 2, tr: 0 }); b.hit.length = 0; b.off.set(hand.x - pos.x, hand.y - .95, hand.z - pos.z); if (k === 1) this.fx.pop(hand, .8, 24); this.fx.burst(hand.x, hand.y, hand.z, 5, 2.5); }
-  /* his arm is still coming up on the first frames: keep the flash and the bolt at the hand */
-  follow(P) { const b = this.last; if (!b?.on) return; b.off.set(P.hand.x - b.x, P.hand.y - .95, P.hand.z - b.z); this.fx.spr.position.copy(P.hand); this.fx.flash.position.copy(P.hand).y += .3; }
-  at(b, out) { const k = 1 - clamp(b.t / 2.2, 0, 1), s = k * k * (3 - 2 * k); return out.set(b.x + b.dx * b.t + b.off.x * s, .95 + b.off.y * s, b.z + b.dz * b.t + b.off.z * s); }
-  update(dt, H, onHit) {
-    this.b.forEach((b, i) => {
-      if (!b.on) { if (b.drawn) { b.drawn = false; this.outer.setMatrixAt(i, HIDE); this.core.setMatrixAt(i, HIDE); } return; }
-      const t0 = b.t, t1 = Math.min(b.end, b.t + T.boltSpeed * dt), c = [];
-      for (const e of H.list) { if (e.state === 'dead' || (e.state === 'down' && e.t > .3) || e.state === 'stun' /* a dazed foe is kept for the sword */ || e.up /* in the air, over everything */ || b.hit.includes(e)) continue; const rx = e.pos.x - b.x, rz = e.pos.z - b.z, al = rx * b.dx + rz * b.dz, si = Math.abs(rx * b.dz - rz * b.dx); if (si < .18 + e.K.wide && al > t0 - .45 && al < t1 + .03 + e.K.wide) c.push([al, e]); }
-      c.sort((p, q) => p[0] - q[0]); b.t = t1; for (const [al, e] of c) { if (!b.left) break; b.left--; b.hit.push(e); P1.set(b.x + b.dx * al, 1, b.z + b.dz * al); this.fx.burst(P1.x, 1, P1.z, 10, 4); onHit(e, b.dx, b.dz, P1, b.k); }
-      for (let k = 0; k < LAMPS.length; k++) { const l = LAMPS[k]; if (l.hit) continue; const rx = l.x - b.x, rz = l.z - b.z, al = rx * b.dx + rz * b.dz; if (al > t0 - .45 && al < t1 + .7 && Math.abs(rx * b.dz - rz * b.dx) < .7) { l.hit = 1; this.fx.burst(l.x, 1.1, l.z, 16, 4, 0xffb04a); } }
-      this.at(b, P1); if (!b.left || b.t >= b.end) { b.on = false; if (b.left && b.wall) { this.fx.burst(P1.x, P1.y, P1.z, 10, 3); this.fx.dust(P1.x, P1.y, P1.z, b.dx, b.dz); onHit(null, b.dx, b.dz, P1); } }
-      if ((b.tr += dt) > .012) { b.tr = 0; this.fx.spark(P1.x, P1.y, P1.z, (Math.random() - .5) * 1.2, (Math.random() - .5) * 1.2, (Math.random() - .5) * 1.2, .11, 0x7a2cff, .22); }
-      Q.setFromAxisAngle(UP, b.yaw); b.drawn = true; this.outer.setMatrixAt(i, M.compose(P1, Q, S1.set(.3, .3, .95))); this.core.setMatrixAt(i, M.compose(P1, Q, S1.set(.12, .12, .6)));
-    }); this.outer.instanceMatrix.needsUpdate = this.core.instanceMatrix.needsUpdate = true;
-    for (let i = this.arcs.length - 1; i >= 0; i--) { const a = this.arcs[i]; a.t -= dt; a.g.visible = a.t > .1 || this.fx.mild || (a.t * 60 | 0) % 2 === 0; if (a.t <= 0) { this.drop(a); this.arcs.splice(i, 1); } }
-    this.waveT += dt; this.wave.visible = this.waveT < .3; if (this.wave.visible) this.wave.scale.setScalar(this.waveR * (.45 + .55 * Math.min(1, this.waveT / .09)));
+  cast(pos, hand, yaw, k = 1, el = 'storm') {
+    const s = Math.sin(yaw), c = Math.cos(yaw), Z = SPELL[el]; if (el === 'storm') { this.zaps.push({ x: pos.x, z: pos.z, yaw, k, hand: hand.clone(), jump: 0 }); if (k === 1) this.sp?.release(el, hand, a0.set(s, 0, c)); return; } if (k === 1) this.sp?.release(el, hand, a0.set(s, 0, c));
+    const shots = Z.shots || 1; for (let i = 0; i < shots; i++) this.fly(pos, hand, yaw + (shots > 1 ? (i - 1) * .035 : 0), k * Z.k, el, Z.speed, i * (Z.gap || 0), i === 0 && k === 1);
   }
-  /* the ring always shows the true blast size; it fills in as the charge builds */
-  charging(P, k) { const on = k > 0; this.ring.visible = this.orb.visible = on; if (!on) return; const full = k >= 1; this.ring.position.set(P.pos.x, .03, P.pos.z); this.ring.scale.setScalar(T.novaR * (full ? 1 + Math.sin(performance.now() * .03) * .012 : .15 + .85 * (1 - (1 - k) ** 2))); this.orb.position.copy(P.hilt).lerp(P.tip, .5); this.orb.scale.setScalar(.35 + .5 * k + (full ? Math.random() * .12 : 0)); if (Math.random() < .5) { const a = Math.random() * 6.283, r = T.novaR * k; this.fx.spark(P.pos.x + Math.cos(a) * r, .1, P.pos.z + Math.sin(a) * r, -Math.cos(a) * 3, 2.5, -Math.sin(a) * 3, .1, 0x9a4dff, .4); } }
-  nova(P, H, onHit, R = T.novaR) {
-    const c = P.pos, got = H.list.filter(e => e.state !== 'dead' && !e.up && Math.hypot(e.pos.x - c.x, e.pos.z - c.z) < R + e.K.wide && openLine(c.x, c.z, e.pos.x, e.pos.z)); const from = V(c.x, .9, c.z);
-    const add = (to, fork) => { const g = arc(from, to, this.cam, Math.random, { fork, scale: 1.1 }); this.S.add(g); this.arcs.push({ g, t: .16 + Math.random() * .1 }); };
-    got.slice(0, 9).forEach(e => add(V(e.pos.x, 1, e.pos.z), 1)); const a0 = Math.random() * 6; for (let i = 0; i < 7; i++) { const a = a0 + i / 7 * 6.283, r = R * (.8 + Math.random() * .2); add(V(c.x + Math.cos(a) * r, .05, c.z + Math.sin(a) * r), 0); this.fx.burst(c.x + Math.cos(a) * r, .1, c.z + Math.sin(a) * r, 8, 4); }
-    this.waveT = 0; this.waveR = R; this.wave.position.set(c.x, .035, c.z); this.fx.pop(from, 1.9, 60); this.fx.ft = this.fx.fd = .22; for (const e of got) { const dx = e.pos.x - c.x, dz = e.pos.z - c.z, l = Math.hypot(dx, dz) || 1; onHit(e, dx / l, dz / l, V(e.pos.x, 1, e.pos.z)); } return got.length;
+  fly(pos, hand, yaw, k, el, speed, wait, first, big = 0) {
+    const b = this.b.find(q => !q.on); if (!b) return null; const w = rayWorld(pos.x, pos.z, Math.sin(yaw), Math.cos(yaw), T.boltRange, .8); if (first) this.last = b; Object.assign(b, { on: true, k, el, speed, wait, first, big, x: pos.x, z: pos.z, dx: Math.sin(yaw), dz: Math.cos(yaw), yaw, t: 0, end: w.t, wall: !!w.n, left: big ? 1 : el === 'frost' ? 2 : 1, shed: 0, spin: Math.random() * 6 }); b.hit.length = 0; b.off.set(hand.x - pos.x, hand.y - .95, hand.z - pos.z); b.p.copy(hand);
+    if (this.sp) { b.tail = this.sp.trail(el, big ? .42 : el === 'frost' ? .13 : .2, big ? .3 : .2); if (el === 'frost') { b.ice = this.sp.ice.held(); b.ice.s.set(.15, .62, .15); } } return b;
+  }
+  /* the great one: a ball of fire that bursts, a row of ice out of the ground, or a slow ball of lightning that strikes at whoever is near */
+  great(pos, hand, yaw, el, k) { const G = SPELL[el].great, s = Math.sin(yaw), c = Math.cos(yaw); this.sp?.release(el, hand, a0.set(s, 0, c)); if (el === 'fire') this.fly(pos, hand, yaw, G.k * k, el, G.speed, 0, true, 1.9); else if (el === 'frost') { const w = rayWorld(pos.x, pos.z, s, c, G.far, .5); this.rows.push({ x: pos.x, z: pos.z, dx: s, dz: c, at: .7, end: w.t, t: 0, i: 0, k: G.k * k, hit: new Set() }); } else { /* never on the far side of a thin wall */ const d = clamp(rayWorld(pos.x, pos.z, s, c, 1, .8).t - .3, 0, .7); this.orbs.push({ x: pos.x + s * d, z: pos.z + c * d, dx: s, dz: c, t: 0, zap: .12, k: G.k * k, y: hand.y }); } }
+  /* his arm is still coming up on the first frames: keep the bolt at the hand */
+  follow(P) { const b = this.last; if (!b?.on) return; b.off.set(P.hand.x - b.x, P.hand.y - .95, P.hand.z - b.z); }
+  at(b, out) { const k = 1 - clamp(b.t / 2.2, 0, 1), s = k * k * (3 - 2 * k), h = field ? field.h(b.x + b.dx * b.t, b.z + b.dz * b.t) : 0; return out.set(b.x + b.dx * b.t + b.off.x * s, h + .95 + b.off.y * s, b.z + b.dz * b.t + b.off.z * s); }
+  /* r metres round a place, but never through a wall */
+  near(H, x, z, r, not) { return H.list.filter(e => e.state !== 'dead' && !e.up && !e.held && e !== not && Math.hypot(e.pos.x - x, e.pos.z - z) < r + e.K.wide && (Math.hypot(e.pos.x - x, e.pos.z - z) < .3 || openLine(x, z, e.pos.x, e.pos.z))); }
+  /* a round burst: everyone in it is hurt, less toward the edge */
+  pop(H, onHit, el, x, z, r, k, how, not) { for (const e of this.near(H, x, z, r, not)) { const dx = e.pos.x - x, dz = e.pos.z - z, l = Math.hypot(dx, dz) || 1; onHit(e, dx / l, dz / l, V(e.pos.x, 1, e.pos.z), k * (1 - .35 * Math.min(1, l / r)), el, how); } }
+  /* lightning: straight to the first one in front of him, then on from body to body. One that is chilled or frozen passes all of it on, and further */
+  zap(z, H, onHit) {
+    const Z = SPELL.storm, sp = this.sp, s = Math.sin(z.yaw), c = Math.cos(z.yaw); let best = 1e9, hit = null; const w = rayWorld(z.x, z.z, s, c, T.boltRange, .8); for (const e of H.list) { if (e.state === 'dead' || (e.state === 'down' && e.t > .3) || (e.state === 'stun' && !(e.ice > 0)) || e.up || e.held) continue; const x = e.pos.x - z.x, y = e.pos.z - z.z, al = x * s + y * c, si = Math.abs(x * c - y * s); if (al > -.45 && al < w.t + .1 + e.K.wide && si < .2 + e.K.wide && al < best) { best = al; hit = e; } }
+    const h = e => V(e.pos.x, e.K.tall * .6 + (e.y || 0) + (field ? field.h(e.pos.x, e.pos.z) : 0), e.pos.z); if (!hit) { P1.set(z.x + s * w.t, .95 + (field ? field.h(z.x + s * w.t, z.z + c * w.t) : 0), z.z + c * w.t); sp?.arc(z.hand, P1, 'storm', { wide: .035, forks: 2, life: .16, sway: .09, bits: 18 }); if (w.n) { sp?.hit('storm', P1, a0.set(s, 0, c), .7); onHit(null, s, c, P1); } this.lamps({ x: z.x, z: z.z, dx: s, dz: c }, -.45, w.t); return; }
+    let from = z.hand.clone(), a = hit, k = z.k * Z.k, left = Z.chain + (z.more || 0); const seen = new Set(); for (let i = 0; a && i < 8; i++) { const to = h(a), wet = a.ice > 0 || a.chill > 0; seen.add(a); sp?.arc(from, to, 'storm', { wide: i ? .03 : .042, forks: i ? 1 : 3, sway: .09, bits: 18, keep: true }); a1.subVectors(to, from).setY(0).normalize(); sp?.hit('storm', to, a1, i ? .7 : 1); onHit(a, a1.x || s, a1.z || c, to.clone().setY(1), k, 'storm', i ? 'jump' : 'bolt'); if (wet) left += 2; else k *= Z.keep; if (left-- <= 0) break; let d = Z.jump, n = null; for (const q of H.list) { if (seen.has(q) || q.state === 'dead' || q.up || q.held || (q.state === 'stun' && !(q.ice > 0))) continue; const l = Math.hypot(q.pos.x - a.pos.x, q.pos.z - a.pos.z); if (l < d && openLine(a.pos.x, a.pos.z, q.pos.x, q.pos.z)) { d = l; n = q; } } from = to; a = n; }
+    this.lamps({ x: z.x, z: z.z, dx: s, dz: c }, -.45, best);
+  }
+  lamps(b, t0, t1) { for (const l of LAMPS) { if (l.hit) continue; const rx = l.x - b.x, rz = l.z - b.z, al = rx * b.dx + rz * b.dz; if (al > t0 - .45 && al < t1 + .7 && Math.abs(rx * b.dz - rz * b.dx) < .7) { l.hit = 1; this.fx.burst(l.x, 1.1, l.z, 16, 4, 0xffb04a); } } }
+  update(dt, H, onHit) {
+    const sp = this.sp; sp?.soon(dt); while (this.zaps.length) this.zap(this.zaps.shift(), H, onHit);
+    for (const b of this.b) {
+      if (!b.on) continue; if (b.wait > 0) { b.wait -= dt; if (b.ice) b.ice.s.set(0, 0, 0); continue; } if (b.ice) b.ice.s.set(.15, .62, .15);
+      const t0 = b.t, t1 = Math.min(b.end, b.t + b.speed * dt), c = []; a0.set(b.dx, 0, b.dz);
+      for (const e of H.list) { if (e.state === 'dead' || (e.state === 'down' && e.t > .3) || (e.state === 'stun' && !b.big) /* a dazed foe is kept for the sword */ || e.up /* in the air, over everything */ || e.held || b.hit.includes(e)) continue; const rx = e.pos.x - b.x, rz = e.pos.z - b.z, al = rx * b.dx + rz * b.dz, si = Math.abs(rx * b.dz - rz * b.dx); if (si < .18 + (b.big ? .25 : 0) + e.K.wide && al > t0 - .45 && al < t1 + .03 + e.K.wide) c.push([al, e]); }
+      c.sort((p, q) => p[0] - q[0]); b.t = t1; let gone = false;
+      for (const [al, e] of c) { if (!b.left) break; b.left--; b.hit.push(e); this.at(b, P1); P1.x = b.x + b.dx * (al - e.K.wide * .6); P1.z = b.z + b.dz * (al - e.K.wide * .6); P1.y = Math.min(P1.y, e.K.tall * .8 + (field ? field.h(P1.x, P1.z) : 0)); if (b.big) { gone = true; break; } sp?.hit(b.el, P1, a0, b.el === 'frost' ? .75 : 1); onHit(e, b.dx, b.dz, V(P1.x, 1, P1.z), b.k, b.el, 'bolt', b.first); b.first = false; if (b.el === 'fire') this.pop(H, onHit, 'fire', P1.x, P1.z, SPELL.fire.splash, SPELL.fire.side * b.k, 'splash', e); }
+      this.lamps(b, t0, t1); if (!gone) this.at(b, P1); const out = !b.left || b.t >= b.end;
+      if (gone || (b.big && out)) { const G = SPELL.fire.great; /* on a wall: it goes off a little in front of it, or the wall would shield everybody */ if (!gone && b.wall) { P1.x -= b.dx * .3; P1.z -= b.dz * .3; } sp?.hit('fire', P1, a0, 2.6, G.patch); if (sp) for (let i = 0; i < 7; i++) sp.card('smoke', { x: P1.x, y: P1.y, z: P1.z, vx: (Math.random() - .5) * 4, vy: 1 + Math.random(), vz: (Math.random() - .5) * 4, life: 1.4, s0: .7, s1: 2.2, c: [.1, .075, .065], a0: .45, drag: 2, fade: .15 }); this.pop(H, onHit, 'fire', P1.x, P1.z, G.r, b.k, 'great'); this.patches.push({ x: P1.x, z: P1.z, t: G.patch, r: 1.5, tick: .3 }); this.onBoom?.(P1); }
+      else if (out && b.left) { if (b.wall) { sp?.hit(b.el, P1, a0, b.el === 'frost' ? .5 : .85); this.fx.dust(P1.x, P1.y, P1.z, b.dx, b.dz); onHit(null, b.dx, b.dz, P1); } }
+      b.p.copy(P1); if (b.tail) b.tail.pts.push(Object.assign(P1.clone(), { t: 0 })); if (sp) sp.fly(b.el, P1, a0, b.big || 1, dt, b); if (b.ice) { b.ice.p.copy(P1); b.ice.r.set(Math.PI / 2, b.yaw, b.spin += dt * 9); } if (gone || out) this.end(b);
+    }
+    /* the row of ice runs along the ground */ for (let i = this.rows.length - 1; i >= 0; i--) { const r = this.rows[i], G = SPELL.frost.great; r.t -= dt; while (r.t <= 0 && r.at < r.end) { r.t += G.step; const x = r.x + r.dx * r.at, z = r.z + r.dz * r.at; sp?.spikes(x, z, a0.set(r.dx, 0, r.dz), r.i++); if (r.i % 3 === 1) this.onRow?.(x, z, r.i); for (const e of this.near(H, x, z, G.wide)) { if (r.hit.has(e)) continue; r.hit.add(e); onHit(e, r.dx, r.dz, V(e.pos.x, 1, e.pos.z), r.k, 'frost', 'great'); } r.at += .42; } if (r.at >= r.end) this.rows.splice(i, 1); }
+    for (let i = this.orbs.length - 1; i >= 0; i--) { const o = this.orbs[i], G = SPELL.storm.great; o.t += dt; const nx = o.x + o.dx * G.speed * dt, nz = o.z + o.dz * G.speed * dt; if (openLine(o.x, o.z, nx + o.dx * .4, nz + o.dz * .4)) { o.x = nx; o.z = nz; } P1.set(o.x, (field ? field.h(o.x, o.z) : 0) + 1.05 + Math.sin(o.t * 5) * .07, o.z); sp?.fly('storm', P1, a0.set(o.dx, 0, o.dz), 1.5, dt, o); if ((o.zap -= dt) <= 0) { o.zap = G.gap; const l = this.near(H, o.x, o.z, G.r).sort((a, b) => Math.hypot(a.pos.x - o.x, a.pos.z - o.z) - Math.hypot(b.pos.x - o.x, b.pos.z - o.z)).slice(0, 3); for (const e of l) { const to = V(e.pos.x, e.K.tall * .6 + (field ? field.h(e.pos.x, e.pos.z) : 0), e.pos.z), dx = e.pos.x - o.x, dz = e.pos.z - o.z, d = Math.hypot(dx, dz) || 1; sp?.arc(P1, to, 'storm', { wide: .03, forks: 1, keep: true }); sp?.hit('storm', to, a1.set(dx / d, 0, dz / d), .5); onHit(e, dx / d, dz / d, to.setY(1), o.k, 'storm', 'orb'); } if (l.length) this.onZap?.(o); } if (o.t > G.t) { sp?.hit('storm', P1, a0, 1.6); this.pop(H, onHit, 'storm', o.x, o.z, 2.2, o.k * 2.4, 'orb'); this.onZap?.(o, true); this.orbs.splice(i, 1); } }
+    /* burning ground lights what is round it, evenly, on every frame. There is one lamp, so it stays with his hand or with what is in the air whenever either wants it */ let lamp = !sp || sp.gath > 0 || this.orbs.length > 0; for (const b of this.b) if (b.on) lamp = true;
+    for (let i = this.patches.length - 1; i >= 0; i--) { const p = this.patches[i], left = clamp(p.t / .6, 0, 1); p.t -= dt; if (!lamp) { lamp = true; sp.carry('fire', P1.set(p.x, (field ? field.h(p.x, p.z) : 0) + .7, p.z), (9 + Math.sin(p.t * 9) * .8) * left); } if (sp && (p.due = (p.due || 0) - dt) <= 0) { p.due += .05; sp.patch(p.x, p.z, p.r, left); } if ((p.tick -= dt) <= 0) { p.tick = .5; this.pop(H, onHit, 'fire', p.x, p.z, p.r, .16, 'patch'); } if (p.t <= 0) this.patches.splice(i, 1); }
+    sp?.step(dt, this.cam);
+  }
+  /* the old charge, still there for the tuning panel */
+  charging(P, k) { if (k > 0) this.sp?.gather('storm', P.hand, k, 1 / 60); }
+  /* the blast round him. The hurt goes out with the front of it, so nobody is struck before it reaches them. Returns how many are in it */
+  nova(P, H, onHit, R = T.novaR, el = 'storm') {
+    const c = { x: P.pos.x, z: P.pos.z }, sp = this.sp, got = H.list.filter(e => e.state !== 'dead' && !e.up && !e.held && Math.hypot(e.pos.x - c.x, e.pos.z - c.z) < R + e.K.wide && openLine(c.x, c.z, e.pos.x, e.pos.z)); sp?.blast(el, c.x, c.z, R); got.sort((a, b) => Math.hypot(a.pos.x - c.x, a.pos.z - c.z) - Math.hypot(b.pos.x - c.x, b.pos.z - c.z));
+    /* where a bolt sits on a body. link: a spark from one struck foe to the next, while both are still up */ const mid = e => V(e.pos.x, (field ? field.h(e.pos.x, e.pos.z) : 0) + (e.y || 0) + e.K.tall * (.45 + Math.random() * .3), e.pos.z), link = (a, b, ia, ib, wide, forks) => { if (a.id === ia && b.id === ib && Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z) < 7 && openLine(a.pos.x, a.pos.z, b.pos.x, b.pos.z)) sp.arc(mid(a), mid(b), 'storm', { wide, forks, life: .16, sway: .16 }); };
+    got.forEach((e, i) => { const id = e.id, was = got[i - 1], wid = was?.id, dx = e.pos.x - c.x, dz = e.pos.z - c.z, l = Math.hypot(dx, dz) || 1, go = () => { if (e.id !== id || e.state === 'dead') return; if (el === 'storm' && sp) { sp.strike(e.pos.x, field ? field.h(e.pos.x, e.pos.z) : 0, e.pos.z); if (was) { link(was, e, wid, id, .034, 2); for (const s of [.14, .27, .45]) sp.after(s, () => link(was, e, wid, id, .022, 1)); } } onHit(e, dx / l, dz / l, V(e.pos.x, 1, e.pos.z)); }, wait = !sp ? 0 : el === 'storm' ? .03 + i * .055 : sp.reach(el, l, R); if (wait > .012) sp.after(wait, go); else go(); }); return got.length;
   }
 }
 /* Seconds, metres and damage of the powers and the marks, in one place.
@@ -68,7 +98,7 @@ export class Powers {
   /* a boss is dead: his power, said a little later, when his name has gone from the screen */
   win(kind) { const g = HERO.give(kind); if (g) { this.told = g; this.toldT = 6; } }
   update(dt) {
-    const { P, Dn, fx } = this, L = this.lure; this.slowT -= dt; this.skinT -= dt; this.waveT -= dt; this.saidT -= dt; if (this.told && !Dn.sc && !Dn.cine?.shot && (this.toldT -= dt) <= 0) { this.toast(this.told.name, 'A New Power. Read About It In The Journal'); play('charge', .6, { rate: 1.4 }); this.told = null; }
+    const { P, Dn, fx } = this, L = this.lure; this.slowT -= dt; this.skinT -= dt; this.waveT -= dt; this.saidT -= dt; if (this.told && !Dn.sc && !Dn.cine?.shot && (this.toldT -= dt) <= 0) { this.toast(this.told.name, this.told.text); play('charge', .6, { rate: 1.4 }); this.told = null; }
     if (L.on) { L.t -= dt; L.age += dt; if (this.mats) for (const m of this.mats) m.opacity = .6 * clamp(L.t * 2.2, 0, 1); if (Math.random() < dt * 26) { const a = Math.random() * 6.283; fx.spark(L.pos.x + Math.sin(a) * .35, Math.random() * 1.5, L.pos.z + Math.cos(a) * .35, 0, .7, 0, .08, 0x9fe8b0, .5); } if (L.t <= 0) { L.on = false; if (this.g) this.g.visible = false; fx.burst(L.pos.x, .8, L.pos.z, 20, 3, 0x9fe8b0); } }
     if (this.grave > 0 && !Dn.sc) this.call(dt); this.guard(P); if (this.w.on) this.roll(dt); if (this.pull.e) this.drag(dt); this.dots(dt);
   }
@@ -138,7 +168,7 @@ export class Powers {
   get ready() { const s = this.G.storm / T.stormFull; return s >= GIFT.half && s < GIFT.near && this.able; }
   get able() { return !!T.combat && this.has('lash') && !this.C.out && !this.H.thief && !this.H.begs; }
   lash() {
-    if (!this.able || this.G.storm < T.stormFull * GIFT.half) return false; if (!this.ready) { this.no('Nearly Full. She Is Waiting For The Rest'); return false; } const { G, P, H, C } = this, e = this.pick(); if (!e) { this.no('Nobody To Pull'); return false; }
+    if (!this.able || this.G.storm < T.stormFull * GIFT.half) return false; if (!this.ready) { this.no('Ring Nearly Full. Fill It To Call Her'); return false; } const { G, P, H, C } = this, e = this.pick(); if (!e) { this.no('Nobody To Pull'); return false; }
     G.storm -= T.stormFull * GIFT.half; this.n.lash++; if (!P.sw) P.castT = 0; C.nip(e, P, .55, t => { if (!this.bite(t, GIFT.lashDmg)) return; H.daze(t, true); t.wise = T.stun + 3; t.kx = t.kz = 0; this.pull.e = t; this.pull.t = .3; play('pull', .7); play('swish', .6, { rate: .8 }); }); return true;
   }
   no(words) { play('click', .5); if (this.saidT > 0) return; this.saidT = 3; this.Q?.feed(words); }

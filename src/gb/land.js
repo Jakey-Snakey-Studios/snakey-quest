@@ -191,4 +191,4 @@ async function build(S0, R, loader, T) {
 const data = { key: D.key, name: D.name, CAMPS, CHESTS, SHRINES, PATROLS: D.patrols, HOME, GATE, readAt: read, AREA, R: D.mapR || 74, bands: D.bands }; return { ...data, build };
 }
 /* each model file is read once, whichever areas use it */
-const KITS = new Map(); export const kit = (loader, f) => { if (!KITS.has(f)) KITS.set(f, loader.loadAsync(`assets/${f}.glb`)); return KITS.get(f); };
+const KITS = new Map(); export const kit = (loader, f) => { if (!KITS.has(f)) KITS.set(f, loader.loadAsync(`assets/${f}.glb`).catch(e => { /* the next try asks for it again */ KITS.delete(f); throw e; })); return KITS.get(f); };

@@ -52,5 +52,5 @@ export const chestPart = {
   /* a glint of gold on one that is still shut, so it is seen from the path */
   chestGlow(dt) { if (!this.wild || Math.random() > dt * 9) return; const P = this.P.pos; for (const c of data(this.area).CHESTS) { if (S.chests[c.id] || this.opening?.c === c || Math.hypot(P.x - c.x, P.z - c.z) > 17) continue; this.fx.spark(c.x + (Math.random() - .5) * 1.1, .45 + Math.random() * .3, c.z + (Math.random() - .5) * .7, 0, .4, 0, .08, 0xffcf70, 1); } },
   /* shut, right in front of him, and somebody is too close to turn his back on */
-  heldBack() { if (!this.wild || this.use || this.opening || this.P.dead) return ''; const P = this.P.pos; for (const c of data(this.area).CHESTS) if (!S.chests[c.id] && Math.hypot(P.x - c.x, P.z - c.z) < 2.1) return 'Clear The Foes To Open This'; return ''; },
+  heldBack() { if (!this.wild || this.use || this.opening || this.P.dead) return ''; const P = this.P.pos; for (const c of data(this.area).CHESTS) if (!S.chests[c.id] && Math.hypot(P.x - c.x, P.z - c.z) < 2.1) return 'Defeat Nearby Foes First'; return ''; },
 };
