@@ -8,6 +8,7 @@
 - [x] All music off (0.2.2)
 - [ ] Speed of 0.6.0 at 1920x1080 on the PC: forest and crypt still to measure (town, village and pass done)
 - [x] Terrain, part two: roadsides and living grass, camp floors, the village square, the Old Bridge and the ruins (0.6.0, test page)
+- [ ] A tree trunk close to the camera fades out in stepped rings (mountain pass, seen 28 Dec 2026)
 - [ ] Leaves, mud and twigs on the ground (optional, pictures still to fetch)
 - [ ] Lighter rocks far off, if speed falls short
 - [ ] Watch the mountain pass and the bosses of 0.4.0 on film
