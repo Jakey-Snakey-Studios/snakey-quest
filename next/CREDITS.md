@@ -25,6 +25,8 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Clouds (assets/tex/far_sky_grey.webp and far_sky_broken.webp): from the skies Snow Field 2 (Pure Sky) and Evening Road 01 (Pure Sky), Poly Haven, CC0
 - Paving of the town square (assets/tex/town_cobble, town_flag and town_sett): Paving Stones 142, 149 and 138, ambientCG, CC0 (colours evened out, relief and height put into one picture)
 - Trodden earth in the town (assets/tex/town_dirt): Stony Dirt Path, Poly Haven, CC0 (colours muted)
+- Trodden earth of the camps and under the crypt floor (Forest Ground 04; assets/tex/forest_ground_04_*): by Rob Tuytel, Rico Cilliers, Poly Haven, CC0
+- Flat stones in the floor of the chapel and the old bridge (assets/tex/camp_slabs.webp): Paving Stones 149, ambientCG, CC0 (cut out of the town paving above)
 - Rubble in the crypt (inside assets/areas/crypt_dress.glb): Rock Moss Set 02, Poly Haven, CC0 (moss greyed)
 - Floors of the crypt (inside assets/areas/crypt_dress.glb): Paving Stones 149 and Tiles 139, ambientCG, CC0; Floor Tiles 06 and Sand 01, Poly Haven, CC0 (made smaller, reliefs worked out from the pictures)
 - Weave of the long carpet in the crypt (inside assets/areas/crypt_dress.glb): Fabric 086, ambientCG, CC0

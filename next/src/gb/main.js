@@ -64,7 +64,7 @@ async function warm(place) {
   const l = H.free.concat(H.list).filter(e => !warmed.has(e.kind)); if (!l.length && !place) return; l.forEach(e => warmed.add(e.kind)); let undo = []; const set = (o, k, v) => { const was = o[k]; undo.push(() => { o[k] = was; }); o[k] = v; }, back = () => { for (const f of undo.reverse()) f(); undo = []; }, wear = f => { for (const e of l) { set(e.g, 'visible', true); for (const m of e.meshes) { set(m, 'frustumCulled', false); m.userData.solid ||= m.material; if (!Array.isArray(m.userData.solid)) set(m, 'material', f(m.userData.solid)); } } }, looks = l.length ? LOOKS : [m => m];
   try { const jobs = []; for (const f of looks) { wear(f); jobs.push(R.compileAsync(S, cam)); back(); } await Promise.all(jobs); for (const f of looks) { wear(f); R.shadowMap.needsUpdate = true; R.render(S, cam); back(); } } catch (e) { console.error(e); } finally { back(); }
   /* a new place: all of it once, also what lies behind him. Its shapes and pictures used to go to the card the first time he turned round, and that stopped the picture */
-  if (place) { A[G.area].group.traverse(o => { if (o.isMesh && o.frustumCulled) set(o, 'frustumCulled', false); }); try { R.shadowMap.needsUpdate = true; R.render(S, cam); } catch (e) { console.error(e); } finally { back(); } }
+  if (place) { A[G.area].group.traverse(o => { if (!o.isMesh) return; if (o.frustumCulled) set(o, 'frustumCulled', false); /* what is put away because it lies far off, too */ if (!o.visible) set(o, 'visible', true); }); try { R.shadowMap.needsUpdate = true; R.render(S, cam); } catch (e) { console.error(e); } finally { back(); } }
   R.shadowMap.needsUpdate = true; R.render(S, cam);
 }
 /* the way there, with the town as the way out if something will not load */
