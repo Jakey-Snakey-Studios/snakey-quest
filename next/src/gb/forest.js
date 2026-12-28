@@ -2,6 +2,7 @@
 import { land, pit, H90, HOME, GATE } from './land.js';
 import { SKY } from './town.js';
 import * as HERO from './hero.js';
+import { marks, sunk, pose } from './marks.js';
 export { HOME, GATE };
 export const FOREST = {
   name: 'The Forest', key: 'f', sk: 's', seed: 7, castle: true,
@@ -33,4 +34,9 @@ export const FOREST = {
   patrols: [{ x: 2, z: 34, r: 9 }, { x: 3, z: 6, r: 8 }, { x: -51, z: -11, r: 7 }, { x: 51, z: -16, r: 7 }, { x: -4, z: -38, r: 7 }, { x: -21, z: 32, r: 7 }, { x: 25, z: 36, r: 7 }],
   glow: [[-42, 1.6, 16, 22, 15], [44, 1.6, 21, 22, 15], [-31, 1.6, -33, 22, 15], [16, 1.6, -40, 20, 14], [31, 1.6, -53, 20, 14], [0, 3.1, 69, 22, 13]],
 };
-const F = land(FOREST); export const { CAMPS, CHESTS, SHRINES, PATROLS, readAt, AREA } = F, forest = F.build;
+const low = sunk(FOREST.ruin), F = marks(land(FOREST), { low,
+  /* the round tower is what he sees from the road */ clear: [[24, -62, 10], [50, -16, 26, -58, 4], [23, -40, 24, -66, 6], [-8, -40, 20, -60, 3]],
+  make(q) {
+    /* a narrower tower on its deck, over a core of masonry inside it */ q.set('wall_turret', [['wall_thin_straight_03', pose(-1.3, 0, -1.8, 0, [1, .9, .5])], ['tower_round', pose(0, 7.6, 0, 2.1, .43)]]); q.put('tower', 'wall_turret', 24, -61.5, 0, 1, { y: -.05 }); q.put('ruin', 'wall_thin_gate_01', 12.6, -62.6, H90, 1.12, { y: -.1 }); q.put('ruin', 'wall_thin_straight_03', 27.2, -63, H90, [1, 1.0, .95], { y: -.1 });
+    /* a great lantern on a chest each side of the castle gate, to be read from the far end of the road */ for (const s of [-1, 1]) { const x = 4.8 * s, z = 70.35; q.set('lamp' + s, [['wooden_crate_01', pose(0, 0, 0, .06 * s, 1.6)], ['wooden_lantern_01', pose(0, .55, 0, .5 * s, 2.6)]]); q.put('gate', 'lamp' + s, x, z, 0, 1, { y: -.01 }); q.fire.push([x, .86, z, .42]); }
+  } }); export const { CAMPS, CHESTS, SHRINES, PATROLS, readAt, AREA } = F, forest = F.build;

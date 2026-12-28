@@ -1,6 +1,7 @@
 /* The plan of the mountain pass: narrow ways between high rock, two dragonkin camps and a watch post, then the old bridge and what guards it. land.js builds it. */
 import { land, pit, clutter, H90 } from './land.js';
 import { kit, blank } from './plan.js';
+import { marks } from './marks.js';
 import { SKY } from './town.js';
 const D = blank({
   name: 'The Mountain Pass', key: 'p', sk: 'p_s', seed: 61, /* crypt: the flagstones of the span */ kits: ['common', 'village', 'pass', 'crypt'],
@@ -19,7 +20,8 @@ const D = blank({
   logs: [[-10, 41, .4, 'trunk_c', .6, 1.4], [-52, 12, H90, 'trunk_b', 2, 1.8], [24, -2, .1, 'stump_a', 0, 1.2], [-30, -38, .5 + Math.PI, 'trunk_a', 5.4, 1.25]], heaps: 3, wood: ['trunk_a', 'stump_b', 'trunk_b', 'trunk_c', 'stump_a', 'trunk_e'], nWood: 24, corners: [], blocks: [], kinds: { open: ['fir'], edge: ['fir', 'small_1', 'fir', 'medium_1'], deep: ['fir', 'fir', 'big_3'] }, ground: 0xc9c6c8, air: 'snow', sky: () => SKY.pass,
   /* high ground: snow on the banks (picture, brightness), pale rock, thin grass, and fewer trees and ferns up there. thin and lean only take away what nobody can walk into */
   bank: ['snow_02_diff_1k.jpg', 3.1], rock: 1.5, thin: .5, lean: .45, nBush: 70, nNettle: 110,
-  /* the road on: east of the old bridge, over a gorge that is only closed once the guardian has fallen. And the two chests with a seal on them */ exit: { from: [20, -53.5], to: [52, -53.5], mouth: [34, -53.5], span: true }, seals: { 1: 'lamps', 6: 'rock' },
+  /* the road on: east of the old bridge, over a gorge that is only closed once the guardian has fallen. And the two chests with a seal on them */ /* the gorge that the old bridge crossed, right behind the last fight: first the far side goes down to the level of the road, then the ground falls away [x, z, radius, how deep] */ gaps: [[4, -88, 21.5, -.8], [-9, -75.5, 13, 4.5], [4, -76, 13.5, 4.7], [17, -75.5, 13, 4.5], /* and two small spots put right: one long stone gone, one steep fold smoothed */ [38.7, 56, .4, -4.1], [-37.2, 9.8, 1.6, -3.6]],
+  exit: { from: [20, -53.5], to: [52, -53.5], mouth: [34, -53.5], span: true }, seals: { 1: 'lamps', 6: 'rock' },
   pockets: [[-16, 18, 4.6, -2, 17], [29, -17.5, 4.6, 43.4, -18.4]],
   chests: [[-6, 52], [6, 32], [44, 45], [27, 30], [57, -8], [38, 8], [-54, 30], [-38, 18], [-55, -20], [-36, -26], [3, 7], [44, -40]],
   shrines: [[-27, 41, 'wells'], [55, 15, 'hearts'], [-37, -45, 'wells']],
@@ -42,4 +44,10 @@ solid('bridgeA', -8.6, -62.6, 11.2, 2.2, 5, -H90); solid('bridgeB', 17.6, -62.6,
 /* the way into each hidden pocket: something dropped by whoever went in last */
 add('sack', -6.6, 19.2, .7, .9); add('pot', -9.6, 15.7, 0, .75); add('sack', 38.2, -16.2, 2.1, .9); add('pot', 35.2, -19.7, 1, .75);
 D.glow = [[36, 1.6, 37, 22, 15], [48, 1.6, -3, 22, 15], [-44, 1.6, -15, 22, 15], [-6, 1.8, -58, 18, 14], [14, 1.8, -58, 18, 14], [4, 1.8, -36, 16, 14]];
-export const pass = () => land(D);
+/* the old bridge itself: arches of stone from both sides of the gorge, and nothing in the middle. Behind the edge, so nobody gets there */
+const S = 1.35, L = 7.41 * S - .05;
+export const pass = () => marks(land(D), { clear: [[4, -78, 20]],
+  make(q) {
+    const frost = { rgb: [.80, .86, .96] }; for (const x of [-.6 - L, -.6 - 2 * L, -.6 - 3 * L, 9.4, 9.4 + L]) q.put(x < 4 ? 'west' : 'east', 'wall_thin_gate_01', x, -73.6, H90, S, { y: -4.85, tint: frost });
+    /* and what fell out of the middle, leaning in the gorge */ q.put('west', 'wall_thin_straight_03', 1.2, -76.4, H90 + .5, [1.1, 1, .8], { y: -6.4, rx: .28, rz: .2, tint: frost });
+  } });

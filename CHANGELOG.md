@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.0 Roads And Ruins (test page, 28 Dec 2026)
+Roads And Banks
+- Roads have an edge: small stones, tufts and roots along both sides, taller grass round boulders, crates and walls, and ferns on the first metres of the banks.
+- Six small finds beside the long empty roads of the forest, the village and the pass: a lone grave, an overturned cart, a broken palisade and more.
+- Grass moves aside for boots and bodies, and its colour runs on to the horizon.
+- The fur-like smear on the bent rock faces is gone.
+
+Places To Walk Toward
+- Village: a paved market, three different stalls, houses beyond the last street, and a clear view of the mill.
+- Pass: the broken arches of the Old Bridge stand over a real gorge.
+- Forest: the ruins stand in their own shape, with a round tower above them, and great lanterns mark the castle gate.
+- Camp floors of trodden earth and stone in place of plain gravel.
+
+Crypt
+- Every room has its own floor, walls and light: bones and dust in the Ossuary, wet flagstones in the Cells, a throne under a stained window.
+
+The fight itself is unchanged.
+
 ## 0.5.0 Solid Ground (test page, 27 Dec 2026)
 Shadows
 - Softer and lighter, with no hard edge that ends in the middle of the road. Boots, bodies, trees and stones sit in a soft contact shadow.

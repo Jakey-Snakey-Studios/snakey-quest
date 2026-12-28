@@ -17,6 +17,7 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Forest rocks, rock face, ferns, fallen trunk (Dead Tree Trunk 02), stump (Tree Stump 01) and the three forest ground textures: Poly Haven, CC0 (lighter versions)
 - Dead Tree Trunk and Tree Stump 02 by Rob Tuytel, Poly Haven, CC0 (lighter versions)
 - Bark Debris 01 by Greg Zaal, Jenelle van Heerden, Poly Haven, CC0 (lighter version)
+- Pine Roots by Rob Tuytel, Poly Haven, CC0 (lighter version; assets/forest/roots.glb)
 - Snow on the banks of the mountain pass (Snow 02; assets/tex/snow_02_soft_1k.webp and snow_02_nor_gl_1k.webp): Poly Haven, CC0 (made smaller, dark scuffs softened)
 - Dead leaves on the banks of the forest and the village (Leafy Grass; assets/tex/leafy_grass_litter_1k.webp): Poly Haven, CC0 (green turned toward dead leaf)
 - Bare rock on steep ground (Rock Face 03; assets/tex/rock_face_03_grey_1k.webp and rock_face_03_relief_1k.webp): Poly Haven, CC0 (greyed, a relief worked out from it)
@@ -25,6 +26,9 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Paving of the town square (assets/tex/town_cobble, town_flag and town_sett): Paving Stones 142, 149 and 138, ambientCG, CC0 (colours evened out, relief and height put into one picture)
 - Trodden earth in the town (assets/tex/town_dirt): Stony Dirt Path, Poly Haven, CC0 (colours muted)
 - Rubble in the crypt (inside assets/areas/crypt_dress.glb): Rock Moss Set 02, Poly Haven, CC0 (moss greyed)
+- Floors of the crypt (inside assets/areas/crypt_dress.glb): Paving Stones 149 and Tiles 139, ambientCG, CC0; Floor Tiles 06 and Sand 01, Poly Haven, CC0 (made smaller, reliefs worked out from the pictures)
+- Weave of the long carpet in the crypt (inside assets/areas/crypt_dress.glb): Fabric 086, ambientCG, CC0
+- Gothic Mullioned Window by Stuffin3D.com, via Sketchfab, CC0: https://sketchfab.com/3d-models/645f87efe02b4a6ab03f0c8d6b13cdc7 (behind the throne of the crypt: thinned, greyed, its glass turned cold)
 - Boards on the tower of the windmill (inside assets/areas/village.glb, on the model Windmill (animated) below, whose blank plaster was replaced): Planks 037 A, ambientCG, CC0 (joints darkened)
 - Ground textures and road decals: ambientCG, CC0
 - Hide on the skins of the foes (assets/tex/hide.webp): Leather 030, ambientCG, CC0 (its relief and its grain put into one picture)
@@ -79,6 +83,8 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Skeleton animated by danielmclogan (CC BY 4.0): https://sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3 (bones of the crypt: taken apart, laid out again, thinned, recoloured)
 - Ice Throne by Johndoh (CC BY 4.0): https://sketchfab.com/3d-models/4f0454cb6e634467ba770c0233de0b51 (throne of the crypt: set upright, thinned, covered with stone)
 - Chandelier by myhalchuk2000 (CC BY 4.0): https://sketchfab.com/3d-models/a2209f4e95de4ea6b76d0523c3eff86c (candle rings of the crypt: lower ring only, thinned)
+- Gargoyle (8.5K Tris) by adamvfc (CC BY 4.0): https://sketchfab.com/3d-models/6ee63765c42642928c61510dac7b3df4 (beasts beside the throne of the crypt: without their post, thinned, greyed)
+- gravestone pack by Tardis121 (CC BY 4.0): https://sketchfab.com/3d-models/915174119a454fa7b2573a9e3bddac8b (grave slabs in the crypt: three of them, thinned, greyed)
 - Crystal Cluster 1 by chrismartin1337 (CC BY 4.0): https://sketchfab.com/models/06d912aa58774a498ac95c90d5a2b614 (made lighter for this game)
 - Crystal Cluster 2 by chrismartin1337 (CC BY 4.0): https://sketchfab.com/models/b1bed3164820477894d4f76307a26a13 (made lighter for this game)
 - Wooden Coffins by Shaddy (CC BY 4.0): https://sketchfab.com/models/23f49c5ab417455a9d8fca828919354e (made lighter for this game)
