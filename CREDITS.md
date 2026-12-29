@@ -8,14 +8,30 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - "Medieval Cart" by Peter Nox, via Sketchfab (https://sketchfab.com/3d-models/5dedd347d77943729475486f0d1d05e8)
 - "Medieval Wall Torch" by Kigha, via Sketchfab (https://sketchfab.com/3d-models/77db436da2844cbfb4dde0bb9b396835)
 - "Snake attack Animations (Multiple)" by Imagigoo, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/snake-attack-animations-multiple-83c4290cd4b648fd942d4bbc2280a3f6 (scaled up, one of its two snakes used)
-- "Pine trees pack (lowpoly, game ready, LODs)" by LOLIPOP (lolipop_1707), CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2 (rescaled, smaller textures)
+- "Pine trees pack (lowpoly, game ready, LODs)" by LOLIPOP (lolipop_1707), CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/pine-trees-pack-lowpoly-game-ready-lods-e1e9c07b8e2e445c943fec660beefba2 (rescaled, smaller textures; also rendered into the far hills, assets/tex/far_woods.webp)
 - "Damascus Longsword (game ready asset)" by apariciosilva3D, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/32bbfe5bbad74d8f9640a60251ec31e9 (Jakey's sword: resized, smaller textures)
-- "Pine Tree [Game-ready]" by Wenedi, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/pine-tree-game-ready-dc3fbd9205cf4027a4455d1f415e0478 (rescaled, flat far version added)
+- "Pine Tree [Game-ready]" by Wenedi, CC BY 4.0, via Sketchfab: https://sketchfab.com/3d-models/pine-tree-game-ready-dc3fbd9205cf4027a4455d1f415e0478 (rescaled, flat far version added; also rendered into the far hills and mountains, assets/tex/far_woods.webp and far_crags.webp)
 
 ## Free To Use
 - Props, castle walls, door, gate, barrel, fire pit, lantern, statue, sky (Industrial Sunset 02): Poly Haven, CC0
-- Forest rocks, rock face, ferns, stump, fallen trunk and the three forest ground textures: Poly Haven, CC0
-- Snow on the banks of the mountain pass (Snow 02): Poly Haven, CC0 (made smaller)
+- Forest rocks, rock face, ferns, fallen trunk (Dead Tree Trunk 02), stump (Tree Stump 01) and the three forest ground textures: Poly Haven, CC0 (lighter versions)
+- Dead Tree Trunk and Tree Stump 02 by Rob Tuytel, Poly Haven, CC0 (lighter versions)
+- Bark Debris 01 by Greg Zaal, Jenelle van Heerden, Poly Haven, CC0 (lighter version)
+- Pine Roots by Rob Tuytel, Poly Haven, CC0 (lighter version; assets/forest/roots.glb)
+- Snow on the banks of the mountain pass (Snow 02; assets/tex/snow_02_soft_1k.webp and snow_02_nor_gl_1k.webp): Poly Haven, CC0 (made smaller, dark scuffs softened)
+- Dead leaves on the banks of the forest and the village (Leafy Grass; assets/tex/leafy_grass_litter_1k.webp): Poly Haven, CC0 (green turned toward dead leaf)
+- Bare rock on steep ground (Rock Face 03; assets/tex/rock_face_03_grey_1k.webp and rock_face_03_relief_1k.webp): Poly Haven, CC0 (greyed, a relief worked out from it)
+- Far mountains (assets/tex/far_peaks.webp and far_crags.webp): shaped from Coastal Cliff 02 and Coastal Cliff 04, with Rock Face 03 and the relief of Cliff Side, Poly Haven, CC0
+- Clouds (assets/tex/far_sky_grey.webp and far_sky_broken.webp): from the skies Snow Field 2 (Pure Sky) and Evening Road 01 (Pure Sky), Poly Haven, CC0
+- Paving of the town square (assets/tex/town_cobble, town_flag and town_sett): Paving Stones 142, 149 and 138, ambientCG, CC0 (colours evened out, relief and height put into one picture)
+- Trodden earth in the town (assets/tex/town_dirt): Stony Dirt Path, Poly Haven, CC0 (colours muted)
+- Trodden earth of the camps and under the crypt floor (Forest Ground 04; assets/tex/forest_ground_04_*): by Rob Tuytel, Rico Cilliers, Poly Haven, CC0
+- Flat stones in the floor of the chapel and the old bridge (assets/tex/camp_slabs.webp): Paving Stones 149, ambientCG, CC0 (cut out of the town paving above)
+- Rubble in the crypt (inside assets/areas/crypt_dress.glb): Rock Moss Set 02, Poly Haven, CC0 (moss greyed)
+- Floors of the crypt (inside assets/areas/crypt_dress.glb): Paving Stones 149 and Tiles 139, ambientCG, CC0; Floor Tiles 06 and Sand 01, Poly Haven, CC0 (made smaller, reliefs worked out from the pictures)
+- Weave of the long carpet in the crypt (inside assets/areas/crypt_dress.glb): Fabric 086, ambientCG, CC0
+- Gothic Mullioned Window by Stuffin3D.com, via Sketchfab, CC0: https://sketchfab.com/3d-models/645f87efe02b4a6ab03f0c8d6b13cdc7 (behind the throne of the crypt: thinned, greyed, its glass turned cold)
+- Boards on the tower of the windmill (inside assets/areas/village.glb, on the model Windmill (animated) below, whose blank plaster was replaced): Planks 037 A, ambientCG, CC0 (joints darkened)
 - Ground textures and road decals: ambientCG, CC0
 - Hide on the skins of the foes (assets/tex/hide.webp): Leather 030, ambientCG, CC0 (its relief and its grain put into one picture)
 - Soft shading where things meet (lib/n8ao.js): N8AO 2.1.2 by N8python, CC0
@@ -66,6 +82,11 @@ https://creativecommons.org/licenses/by/4.0/ . All were resized, and most were g
 - Tombstone Set 1 by Mr.Nein (CC BY 4.0): https://sketchfab.com/models/ac1b142c32274a6794cc3cde69672af1 (made lighter for this game)
 - Tombstone Set 2 by Mr.Nein (CC BY 4.0): https://sketchfab.com/models/255508642ddc414caf2da269af7a11f8 (made lighter for this game)
 - Crypt of Kings by brettmurphy (CC BY 4.0): https://sketchfab.com/models/90219f1b776a42218f2441ca9f3f04c1 (made lighter for this game)
+- Skeleton animated by danielmclogan (CC BY 4.0): https://sketchfab.com/3d-models/9210377c7a514cf6b48a31b9d3991ff3 (bones of the crypt: taken apart, laid out again, thinned, recoloured)
+- Ice Throne by Johndoh (CC BY 4.0): https://sketchfab.com/3d-models/4f0454cb6e634467ba770c0233de0b51 (throne of the crypt: set upright, thinned, covered with stone)
+- Chandelier by myhalchuk2000 (CC BY 4.0): https://sketchfab.com/3d-models/a2209f4e95de4ea6b76d0523c3eff86c (candle rings of the crypt: lower ring only, thinned)
+- Gargoyle (8.5K Tris) by adamvfc (CC BY 4.0): https://sketchfab.com/3d-models/6ee63765c42642928c61510dac7b3df4 (beasts beside the throne of the crypt: without their post, thinned, greyed)
+- gravestone pack by Tardis121 (CC BY 4.0): https://sketchfab.com/3d-models/915174119a454fa7b2573a9e3bddac8b (grave slabs in the crypt: three of them, thinned, greyed)
 - Crystal Cluster 1 by chrismartin1337 (CC BY 4.0): https://sketchfab.com/models/06d912aa58774a498ac95c90d5a2b614 (made lighter for this game)
 - Crystal Cluster 2 by chrismartin1337 (CC BY 4.0): https://sketchfab.com/models/b1bed3164820477894d4f76307a26a13 (made lighter for this game)
 - Wooden Coffins by Shaddy (CC BY 4.0): https://sketchfab.com/models/23f49c5ab417455a9d8fca828919354e (made lighter for this game)

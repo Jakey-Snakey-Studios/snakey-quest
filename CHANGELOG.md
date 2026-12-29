@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.6.0 Roads And Ruins (test page, 28 Dec 2026)
+## 0.6.0 Roads And Ruins, with 0.5.0 (live 29 Dec 2026, Jacob: "check that all of the pending versions of the apps are pushed live")
 Roads And Banks
 - Roads have an edge: small stones, tufts and roots along both sides, taller grass round boulders, crates and walls, and ferns on the first metres of the banks.
 - Six small finds beside the long empty roads of the forest, the village and the pass: a lone grave, an overturned cart, a broken palisade and more.
