@@ -115,7 +115,7 @@
 #card p{position:absolute;left:0;right:0;bottom:calc(var(--u)*90);margin:0;text-align:center;font-size:calc(var(--u)*26)}
 @media(prefers-reduced-motion:reduce){#boot .art,#boot .logo,#menu .it,#boot.ready .any{animation:none}#card .art,#card.on .art{transform:none;transition:none}}
 /* two saved games make seven rows: a little smaller, so all of it fits */
-#menu.title .m:has(.it:nth-child(7)) .logo{--w:480}
+#menu.title .m:has(.it:nth-child(7)) .logo{--w:400}
 /* phones held sideways: the lettering stands beside the list, there is no room above it */
 @media(max-height:500px) and (min-aspect-ratio:1/1){#menu.title .logo{--w:480;position:absolute;left:calc(var(--u)*580);top:calc(var(--u)*100)}#menu.title .rule{display:none}}
 @media(max-aspect-ratio:1/1){#menu .grid,#menu .cred{grid-template-columns:1fr}#menu.wide .m{overflow:auto}}
