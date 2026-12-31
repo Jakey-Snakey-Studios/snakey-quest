@@ -1,5 +1,7 @@
 # Backlog
 
+- [x] Jacob's carved gold lettering in place of the typed title (0.6.1, test page)
+- [ ] Go live with 0.6.1, and swap `arcade/tex/logo-snakey-quest.webp` in the Showcase repo for the same lettering (waits for Jacob's yes)
 - [x] New title screen, menus and play screen (0.2.0)
 - [x] Loot, gear and growth (0.2.0)
 - [x] Ruined village and the first bosses (0.2.0)

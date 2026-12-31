@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 Carved In Gold (test page, 30 Dec 2026)
+- New Snakey Quest lettering, made by Jacob: carved gold on the loading screen, the title and the closing credits.
+- On phones held sideways the lettering stands beside the menu, so nothing is cut off.
+
 ## 0.6.0 Roads And Ruins, with 0.5.0 (live 29 Dec 2026, Jacob: "check that all of the pending versions of the apps are pushed live")
 Roads And Banks
 - Roads have an edge: small stones, tufts and roots along both sides, taller grass round boulders, crates and walls, and ferns on the first metres of the banks.
