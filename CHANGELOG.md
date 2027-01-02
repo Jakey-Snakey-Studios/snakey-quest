@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.6.1 goes live: 2 Jan 2027
+Jacob chose "Push Both". The public page now has the carved gold lettering that was on the test page.
+
 ## 0.6.1 Carved In Gold (test page, 30 Dec 2026)
 - New Snakey Quest lettering, made by Jacob: carved gold on the loading screen, the title and the closing credits.
 - On phones held sideways the lettering stands beside the menu, so nothing is cut off.
